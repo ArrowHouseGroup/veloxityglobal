@@ -712,14 +712,11 @@ def build_static(out):
                  url, E(p["title"]), E(p["desc"]), url, "article" if p.get("article") else "website", jsonld(p))
         doc = head(p["title"], p["desc"], extra) + "<body>" + nav(p["nav"]) + "<main>" + p["body"] + "</main>" + footer() + JS + "</body></html>"
         doc = resolve(doc, "static")
-        d = os.path.join(out, p["slug"]) if p["slug"] else out
-        os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w").write(doc)
-    for old, new in [("Research", "/all-research"), ("cart", "/")]:
-        os.makedirs(os.path.join(out, old), exist_ok=True)
-        open(os.path.join(out, old, "index.html"), "w").write(
-            '<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=%s"><link rel="canonical" href="%s%s"><meta name="robots" content="noindex"><title>Redirecting</title></head><body><a href="%s">Continue</a></body></html>' % (new, BASE, new, new))
-    open(os.path.join(out, "_redirects"), "w").write("/Research /all-research 301\n/cart / 301\n")
+        # page.html is served at /page with no trailing slash (Cloudflare and Netlify both do this)
+        os.makedirs(out, exist_ok=True)
+        open(os.path.join(out, (p["slug"] or "index") + ".html"), "w").write(doc)
+    # old addresses from the Squarespace site
+    open(os.path.join(out, "_redirects"), "w").write("/Research /all-research 301\n/Research/ /all-research 301\n/cart / 301\n/cart/ / 301\n")
     open(os.path.join(out, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
     sm = "".join("<url><loc>%s/%s</loc></url>" % (BASE, p["slug"]) for p in PAGES)
     open(os.path.join(out, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>' % sm)
