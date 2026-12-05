@@ -1,7 +1,0 @@
-[build]
-  publish = "site"
-
-[[headers]]
-  for = "/reports/*"
-  [headers.values]
-    Content-Disposition = "inline"

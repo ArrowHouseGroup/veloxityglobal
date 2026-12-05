@@ -474,7 +474,7 @@ def page_research():
                 nav="all-research", body=body)
 
 def gate_form(r):
-    return ('<form class="gate" name="research-access" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-gate>'
+    return ('<form class="gate" name="research-access" method="POST" action="/api/submit" data-gate>'
             '<input type="hidden" name="form-name" value="research-access"><input type="hidden" name="report" value="%s">'
             '<p hidden><label>Leave blank<input name="bot-field"></label></p>'
             '<h3 class="x" style="font-size:26px;margin:0">Access the full report</h3>'
@@ -649,7 +649,7 @@ let open=false;try{open=localStorage.getItem('vg-access')==='1'}catch(e){}
 if(open)document.body.classList.add('open');
 document.querySelectorAll('form[data-gate]').forEach(f=>f.addEventListener('submit',e=>{
   e.preventDefault();
-  if(!spa){try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{})}catch(err){}}
+  if(!spa){try{fetch('/api/submit',{method:'POST',body:new FormData(f)}).catch(()=>{})}catch(err){}}
   try{localStorage.setItem('vg-access','1')}catch(err){}
   document.body.classList.add('open');
   const s=f.closest('section');if(s)s.scrollIntoView({behavior:'smooth'});
@@ -662,12 +662,24 @@ function fit(){document.querySelectorAll('.big,.figs b').forEach(el=>{
 fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 let ft;window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,100)});
 window.addEventListener('hashchange',()=>setTimeout(fit,0));
-document.querySelectorAll('form[data-mail]').forEach(f=>f.addEventListener('submit',e=>{
-  e.preventDefault();
-  const d=new FormData(f);let lines=[];for(const [k,v] of d)lines.push(k+': '+v);
+function mailFallback(f,d){
+  let lines=[];for(const [k,v] of d)if(k!=='form-name')lines.push(k+': '+v);
   const url='mailto:EMAIL?subject='+encodeURIComponent(f.dataset.mail+' - '+(d.get('Name')||''))+'&body='+encodeURIComponent(lines.join('\n'));
   f.querySelector('.status').textContent='Your email app should open with this message ready to send. If it doesn\'t, email EMAIL.';
   try{window.location.href=url}catch(err){}
+}
+document.querySelectorAll('form[data-mail]').forEach(f=>f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=new FormData(f);d.set('form-name',f.dataset.mail);
+  const st=f.querySelector('.status'),btn=f.querySelector('button[type=submit]');
+  if(spa){mailFallback(f,d);return}
+  btn.disabled=true;st.textContent='Sending…';
+  try{
+    const r=await fetch('/api/submit',{method:'POST',body:d});
+    if(!r.ok)throw new Error(r.status);
+    f.reset();st.textContent='Thank you. Your message has reached the Veloxity Global team.';
+  }catch(err){mailFallback(f,d)}
+  btn.disabled=false;
 }));
 }</script>""".replace("EMAIL", EMAIL)
 
@@ -700,6 +712,15 @@ def jsonld(p):
         return ""
     return '<script type="application/ld+json">%s</script>' % json.dumps(d).replace("</", "<\\/")
 
+BRAND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "brand")
+ICON_FILES = ["favicon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png"]
+ICONS = ('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+         '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#000000">')
+
+def icons_inline():
+    import base64
+    return '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,%s">' % base64.b64encode(open(os.path.join(BRAND, "favicon.svg"), "rb").read()).decode()
+
 def head(title, desc, extra=""):
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s">%s%s<style>%s</style></head>') % (E(title), E(desc), extra, FONTS, CSS)
@@ -710,11 +731,24 @@ def build_static(out):
         extra = ('<link rel="canonical" href="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
                  '<meta property="og:url" content="%s"><meta property="og:type" content="%s"><meta property="og:site_name" content="Veloxity Global"><meta name="twitter:card" content="summary_large_image">%s') % (
                  url, E(p["title"]), E(p["desc"]), url, "article" if p.get("article") else "website", jsonld(p))
-        doc = head(p["title"], p["desc"], extra) + "<body>" + nav(p["nav"]) + "<main>" + p["body"] + "</main>" + footer() + JS + "</body></html>"
+        doc = head(p["title"], p["desc"], extra + ICONS) + "<body>" + nav(p["nav"]) + "<main>" + p["body"] + "</main>" + footer() + JS + "</body></html>"
         doc = resolve(doc, "static")
         # page.html is served at /page with no trailing slash (Cloudflare and Netlify both do this)
         os.makedirs(out, exist_ok=True)
         open(os.path.join(out, (p["slug"] or "index") + ".html"), "w").write(doc)
+    nf = ('<section class="band dark"><div class="wrap"><h1 class="x">Page not found</h1>'
+          '<p class="lede">That address doesn\'t exist on the new site. Try one of these instead.</p>'
+          '<div class="row" style="margin-top:24px"><a class="btn go" href="/">Home</a><a class="btn" href="/all-research">Research</a>'
+          '<a class="btn" href="/information">Services</a><a class="btn" href="/contact">Contact</a></div></div></section>')
+    doc = head("Page not found | Veloxity Global", "Page not found", '<meta name="robots" content="noindex">' + ICONS) + "<body>" + nav("") + "<main>" + nf + "</main>" + footer() + JS + "</body></html>"
+    open(os.path.join(out, "404.html"), "w").write(resolve(doc, "static"))
+    for f in ICON_FILES:
+        shutil.copy(os.path.join(BRAND, f), os.path.join(out, f))
+    open(os.path.join(out, "site.webmanifest"), "w").write(json.dumps({
+        "name": "Veloxity Global", "short_name": "Veloxity", "start_url": "/", "display": "browser",
+        "background_color": "#000000", "theme_color": "#000000",
+        "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}))
     # old addresses from the Squarespace site
     open(os.path.join(out, "_redirects"), "w").write("/Research /all-research 301\n/Research/ /all-research 301\n/cart / 301\n/cart/ / 301\n")
     open(os.path.join(out, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
@@ -726,7 +760,7 @@ def build_spa(path):
     for p in PAGES:
         parts.append('<div data-page="%s" data-title="%s"%s>%s<main>%s</main></div>' % (
             p["slug"] or "home", E(p["title"]), "" if p["slug"] == "" else " hidden", nav(p["nav"]), p["body"]))
-    doc = head("Veloxity Global", PAGES[0]["desc"]) + '<body data-mode="spa">' + "".join(parts) + footer() + JS + "</body></html>"
+    doc = head("Veloxity Global", PAGES[0]["desc"], icons_inline()) + '<body data-mode="spa">' + "".join(parts) + footer() + JS + "</body></html>"
     open(path, "w").write(resolve(doc, "spa"))
 
 if __name__ == "__main__":

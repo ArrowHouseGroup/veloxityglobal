@@ -1,0 +1,28 @@
+{
+  // Cloudflare Workers configuration for www.veloxityglobal.com
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "veloxityglobal",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // The website itself: every file in ./site is served as-is.
+  // page.html is served at /page (no trailing slash); 404.html is shown for unknown addresses.
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Form submissions (research sign-ups, contact, ideas, research briefs).
+  // No database_id here: Wrangler creates the database on the first deploy and keeps it linked.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "veloxityglobal-submissions"
+    }
+  ],
+
+  "observability": { "enabled": true }
+}
