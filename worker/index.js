@@ -9,6 +9,7 @@
 // Everything else       static files from ./site
 
 import { handleAdmin } from "./admin.js";
+import { notifySubmission } from "./notify.js";
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS submissions (
@@ -74,7 +75,7 @@ function pick(fields, ...names) {
   return null;
 }
 
-async function handleSubmit(request, env) {
+async function handleSubmit(request, env, ctx) {
   if (!env.DB) return json({ ok: false, error: "storage not configured" }, 503);
 
   let form;
@@ -125,6 +126,19 @@ async function handleSubmit(request, env) {
     )
     .run();
 
+  // Email a copy of the submission (only if RESEND_API_KEY is set). Runs after the
+  // response is sent, so a slow or failed email never blocks the visitor.
+  const note = {
+    form: formName,
+    name: pick(fields, "name", "Name"),
+    email,
+    organization: pick(fields, "organization", "Organization"),
+    report: fields["report"],
+    details,
+    country: (request.cf && request.cf.country) || null,
+  };
+  if (ctx) ctx.waitUntil(notifySubmission(env, note).catch((err) => console.error("notify failed", err)));
+
   const headers = token
     ? { "set-cookie": `${READER_COOKIE}=${token}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` }
     : {};
@@ -158,7 +172,7 @@ export default {
     if (url.pathname === "/api/submit") {
       if (request.method !== "POST") return json({ ok: false, error: "use POST" }, 405);
       try {
-        return await handleSubmit(request, env);
+        return await handleSubmit(request, env, ctx);
       } catch (err) {
         console.error("submit failed", err);
         return json({ ok: false, error: "could not save" }, 500);
@@ -171,7 +185,7 @@ export default {
       let counts = null;
       try { if (env.DB) { await env.DB.prepare("SELECT 1").first(); db = true; await ensureSchema(env);
         counts = await env.DB.prepare("SELECT (SELECT count(*) FROM submissions WHERE form='research-access') AS research_signups, (SELECT count(*) FROM submissions WHERE form<>'research-access') AS form_messages, (SELECT count(*) FROM downloads) AS downloads, (SELECT max(created_at) FROM submissions) AS last_submission_utc").first(); } } catch (err) { console.error("status failed", err); }
-      return json({ ok: true, dashboard_password_set: Boolean(env.ADMIN_PASSWORD && String(env.ADMIN_PASSWORD).trim()), database_connected: db, counts }, 200);
+      return json({ ok: true, dashboard_password_set: Boolean(env.ADMIN_PASSWORD && String(env.ADMIN_PASSWORD).trim()), email_alerts_on: Boolean(env.RESEND_API_KEY), database_connected: db, counts }, 200);
     }
 
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {

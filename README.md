@@ -69,3 +69,22 @@ python3 tools/reports.py    # rebuilds site/reports/*.pdf (needs Playwright with
 3. Commit the changes to `tools/` and `site/` together.
 
 `build.py` deletes and recreates the whole `site/` folder, so run `reports.py` after it to put the PDFs back.
+
+
+## Email alerts for form submissions
+
+Every form on the site (research sign-ups, Work with us, research ideas, bespoke research briefs)
+can email a copy to enter@arrowhousegroup.com. The code is in `worker/notify.js`; it sends through
+Resend and is off until a key is added.
+
+1. Create a free account at resend.com **using the address enter@arrowhousegroup.com**.
+2. In Resend, go to API Keys → Create API key (permission: Sending access). Copy the key (starts `re_`).
+3. In Cloudflare → Workers & Pages → veloxityglobal → Settings → Variables and Secrets → Add:
+   Type **Secret**, name `RESEND_API_KEY`, value = the key. Deploy.
+
+Optional: `NOTIFY_TO` (comma-separated recipients) and `NOTIFY_FROM`. Without a verified domain, Resend
+only delivers to the address the account was created with. To send to other addresses, verify
+veloxityglobal.com in Resend (Domains → Add domain, then add its DNS records in Cloudflare) and set
+`NOTIFY_FROM` to e.g. `Veloxity Global <alerts@veloxityglobal.com>`.
+
+Check setup at https://www.veloxityglobal.com/dashboard-status (`email_alerts_on`).
