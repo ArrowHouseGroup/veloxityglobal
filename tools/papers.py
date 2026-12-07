@@ -912,3 +912,135 @@ PAPERS["white-paper-2024-holiday-team-stores-look-back"] = dict(
         ]),
     ],
 )
+
+PAPERS["flag-football-and-the-nfl"] = dict(
+    subtitle="The rise of flag football",
+    published="February 9, 2025",
+    contributors=[],
+    sources=[
+        'National Sporting Goods Association (NSGA). "Participation in youth sports trends: 2023 report."',
+        'NFL Communications. "NFL FLAG: building the future of football."',
+        'Sports Business Journal. "Flag football: a new growth area for the NFL."',
+        'Deloitte Insights. "The global sports industry: trends, challenges, and opportunities."',
+        'International Olympic Committee. "Flag football\'s road to the 2028 Summer Olympics."',
+    ],
+    sections=[
+        dict(id="summary", kicker="Abstract", h="Flag football is the NFL's next growth market", blocks=[
+            ("p", "The NFL's expansion into flag football is a strategic response to changing consumer interests, demographic trends and the growing global popularity of football. As a non-contact version of the sport, flag football is a safer alternative that keeps the excitement of traditional American football. This white paper examines the NFL's investment in flag football, its potential to capture a wider audience, and the opportunity for long-term growth in fan engagement, talent development and global outreach."),
+            ("stats", [("5–7 years", "for the NFL to break even on flag football"), ("$200M+", "minimum projected annual revenue to the NFL"), ("1M+", "projected participants in development programs")]),
+        ]),
+        dict(id="intro", kicker="Introduction", h="Football without the hits", blocks=[
+            ("p", "The NFL's move into flag football comes at a time of significant transformation in sport. Flag football delivers the excitement of football without the physicality of tackle, and it is gaining momentum across all age groups, particularly in youth leagues. With safety concerns around tackle football and a growing focus on global expansion, it gives the NFL a unique chance to diversify its offering, grow its fan base and entrench its brand worldwide."),
+        ]),
+        dict(id="landscape", kicker="Market snapshot", h="Market, competition and talent", blocks=[
+            ("stats", [("8.5%", "projected CAGR for the global flag football market over the next five years")]),
+            ("p", "The U.S. market alone is a multibillion-dollar opportunity, driven by youth participation, corporate sponsorship and media rights. Flag leagues for women and underrepresented groups have grown especially fast, giving the NFL a chance to promote inclusion and diversity in the sport."),
+            ("pair", ("Competitive landscape", "Flag football competes with soccer, basketball and emerging esports leagues. Rivals such as USA Football and the National Flag Football League are also investing, but the NFL's brand power, scale, marketing and infrastructure give it a substantial advantage."),
+                     ("Youth engagement and talent development", "Flag football is a cheaper, less physically demanding way for young athletes to build foundational skills that can transfer to tackle football, which matters more as the cost and physical toll of tackle rise.")),
+        ]),
+        dict(id="whys", kicker="The whys", h="Why the expansion matters", blocks=[
+            ("p", "Expanding flag football is a crucial step in securing football's future, in participation and in global relevance."),
+            ("steps", [("Fans: expanding the NFL's fan base", "Flag football opens the door to younger fans and international markets. Tackle participation and viewership have declined in some regions; flag reaches audiences more concerned with safety who still want the thrill and community of football. It fits a world where Gen Z and millennials dominate sports consumption and flag content travels easily on social platforms."),
+                       ("Safety: health impacts", "Concerns about concussions and brain injuries, including growing awareness of CTE (chronic traumatic encephalopathy), have reduced youth tackle participation. Flag keeps kids in the sport while reducing the risk, essential to football's long-term sustainability."),
+                       ("Money: new revenue streams and sponsorship", "The NFL can extend sponsor relationships into flag-specific partnerships, attract new brands seeking younger, more diverse audiences, sell media rights to a global audience, and support local and regional events through league sponsorship."),
+                       ("The future: future-proofing the NFL's ecosystem", "Diversifying its portfolio protects the NFL from volatility in the traditional football landscape and makes it a more agile organization, able to respond to new challenges and capture emerging opportunities.")]),
+        ]),
+        dict(id="leaders", kicker="Influence", h="The leaders and athletes spearheading flag football", blocks=[
+            ("p", "Prominent leaders, athletes and organizations are promoting and expanding flag football in the NFL and beyond, lending credibility and raising awareness at grassroots and professional levels."),
+            ("pair", ("NFL executives", "Roger Goodell, NFL Commissioner. Troy Vincent, NFL Executive Vice President of Football Operations. Peter O'Reilly, NFL Executive Vice President, Club Business and League Events."),
+                     ("Former players", "Tom Brady, Peyton Manning and Deion Sanders.")),
+            ("pair", ("Sports leaders", "Alyssa Naeher, U.S. Women's National Soccer Team. Jessica Mendoza, Olympic gold medalist in softball and sports analyst. Samantha Ponder, ESPN host and NFL sideline reporter."),
+                     ("Organizations", "USA Football, the Flag Football World Championship and the International Federation of American Football (IFAF).")),
+        ]),
+        dict(id="risks", kicker="Risks and challenges", h="What could slow flag football down", blocks=[
+            ("h3", "Regulatory and legal risks"),
+            ("list", ["Liability: flag reduces injury risk but doesn't remove it. The NFL must manage injury-related legal issues as it expands globally, with proper insurance and adherence to local safety rules.",
+                      "Youth sports regulations: some countries have strict sports governance that could slow the NFL's efforts to build youth leagues and events abroad."]),
+            ("h3", "Overextension of the brand"),
+            ("list", ["Brand identity confusion: if flag isn't clearly tied to the league's core values, it could confuse existing fans or fail to resonate with new ones.",
+                      "Diversification risk: the league must develop flag without losing focus on tackle football and its identity as the premier American football league."]),
+            ("h3", "Consumer perception and acceptance"),
+            ("list", ["Brand loyalty: an entrenched fan base associates the NFL with traditional football and may resist a non-contact version, especially at the professional level.",
+                      "Perceived competitiveness: without contact, some fans and broadcasters may see flag as less intense, limiting its potential as a high-stakes TV spectacle."]),
+            ("h3", "Financial and resource investment"),
+            ("list", ["Infrastructure: new leagues, coaching resources and local fields are expensive and must scale across regions with long-term ROI.",
+                      "Marketing: heavy spending is needed to build awareness, especially internationally, and could strain budgets if traction is slow.",
+                      "Revenue: if the sport doesn't reach expected popularity, consistent sponsorship and monetization may be hard to secure."]),
+        ]),
+        dict(id="risks-2", kicker="Risks and challenges", h="Competition and global acceptance", blocks=[
+            ("h3", "Market saturation and competition"),
+            ("list", ["Youth sports: soccer, basketball and baseball have established infrastructure; winning over parents and kids needs sustained marketing and education.",
+                      "Other flag leagues: the National Flag Football League (NFFL) and USA Football already have loyal followings and systems, making immediate dominance difficult."]),
+            ("h3", "Cultural and global acceptance"),
+            ("p", "Flag must compete with entrenched sports such as soccer in Europe, cricket in South Asia and rugby in the southern hemisphere, and some markets lack facilities, so the NFL must partner locally and invest in grassroots development."),
+        ]),
+        dict(id="projections", kicker="The financials", h="The NFL's projected financial gain", blocks=[
+            ("table", ["Market segment", "Market size", "Projected annual revenue"], [
+                ["Youth and grassroots participation", "1 million participants", "$50M–$100M"],
+                ["Sponsorship and brand partnerships", "Significant potential for youth and grassroots growth", "$100M–$200M"],
+                ["Media rights and broadcasting", "Global broadcasting appeal", "$50M–$150M"],
+                ["Merchandising and licensing", "Growing demand for custom apparel and gear", "$50M–$100M"],
+                ["Events and tournaments", "National and international tournaments", "$20M–$50M"],
+                ["Global expansion", "Opportunities in international markets", "$50M–$100M"]]),
+            ("stats", [("$250M–$500M", "estimated total annual revenue to the NFL from flag football")]),
+            ("p", "The total depends on how quickly the sport grows, how effectively the league monetizes it and how global adoption unfolds, and could rise significantly as flag matures with larger events, wider participation and stronger fan engagement."),
+        ]),
+        dict(id="investment", kicker="The financials", h="The NFL's estimated investment in launching flag football", blocks=[
+            ("table", ["Area", "Estimated investment", "What it covers"], [
+                ["Youth and grassroots programs", "$50M–$100M", "League expansion and local partnerships"],
+                ["Professional leagues", "$100M–$200M", "Men's and women's leagues: infrastructure, player recruitment, operations"],
+                ["Media rights and broadcasting", "$20M–$50M", "Broadcasting deals and media partnerships"],
+                ["Sponsorship and brand partnerships", "$30M–$50M", "Promotion and securing sponsors"],
+                ["International expansion", "$50M–$100M", "Global outreach and leagues in new markets"],
+                ["Events and tournaments", "$20M–$50M", "National and international events"]]),
+            ("stats", [("$250M–$500M", "total estimated initial investment over 3–5 years"), ("5–7 years", "break-even timeline")]),
+        ]),
+        dict(id="businesses", kicker="Opportunity", h="Businesses and services that flag football creates", blocks=[
+            ("steps", [("Equipment and apparel", "Flag belts, jerseys, cleats, cones and goalposts; lightweight youth protective gear; custom apparel and event merchandise."),
+                       ("League and tournament management", "Software for scheduling and registration, event logistics, and digital platforms for virtual tournaments."),
+                       ("Coaching and training", "Camps, clinics and academies, plus online coaching tools and instructional content for a tech-savvy audience."),
+                       ("Technology and data analytics", "Performance tracking, video analysis platforms and fan engagement apps."),
+                       ("Youth development and community", "After-school programs, community programs in underserved areas, and corporate sponsorships aligned with social impact goals."),
+                       ("Media and content creation", "Event broadcasting, support for content creators and media rights, using platforms like YouTube and TikTok.")]),
+            ("p", "As flag football becomes ingrained in youth sports and professional athletics, entrepreneurs and established companies will find ample room to innovate. The NFL's investment lays a foundation for business growth and keeps the sport sustainable and competitive in the global ecosystem."),
+        ]),
+        dict(id="conclusion", kicker="Conclusion", h="Conclusion and strategic recommendations", blocks=[
+            ("p", "Flag football is a promising opportunity for the NFL to diversify its portfolio, engage new demographics and extend its global footprint. Investments in youth leagues, Olympic integration and strategic partnerships position the league to capitalize on the sport's growth."),
+            ("callout", "The takeaway", "Continued focus on consumer education, infrastructure investment and global outreach will be essential to realizing the full potential of flag football."),
+        ]),
+    ],
+)
+
+PAPERS["the-future-of-sports"] = dict(
+    subtitle="2025 quick-hit strategic ideas",
+    published="2025",
+    contributors=[],
+    sources=['PwC. Estimate of the economic value of AI and machine learning in the sports industry by 2025.'],
+    sections=[
+        dict(id="intro", kicker="Introduction", h="An industry changing on every front at once", blocks=[
+            ("p", "The sports industry is changing fast, driven by technology, shifting consumer behavior and broader social change. Leaders who want to stay ahead need to embrace innovation and strategic foresight. This white paper gives collegiate and professional sports leaders data-backed insights and recommendations for the years ahead."),
+            ("stats", [("$500M+", "NFL revenue from international games in 2022"), ("$1.6B", "potential economic value of AI in sports by 2025 (PwC)"),
+                       ("$4.3B", "smart stadium market, growing 22.5% a year"), ("2026", "year streaming viewership is projected to pass traditional TV")]),
+        ]),
+        dict(id="prepare", kicker="What to prepare for", h="What sports leaders should prepare for", blocks=[
+            ("steps", [("Rapid globalization of the market", "The NFL made over $500 million from international games in 2022, and the NBA keeps growing its presence in China. Recommendation: build localized content and partnerships for emerging markets, especially in Asia and Africa."),
+                       ("Media partnerships and a changing broadcast landscape", "As traditional broadcasting shifts, streaming platforms will become the main source of media revenue for sports organizations. Recommendation: diversify media rights across OTT services and social platforms so content reaches fans wherever they are."),
+                       ("Athlete empowerment and the changing role of players", "Athletes are becoming personal brands and voices for social justice. Recommendation: build strong relationships with athletes, support their ventures and give them a voice in the future of the sport.")]),
+        ]),
+        dict(id="trends", kicker="2025", h="Emerging trends reshaping the sports industry", blocks=[
+            ("steps", [("NFL global expansion", "With games planned in Ireland, Australia, Spain, Germany and Brazil, the NFL aims to surpass the Premier League in revenue and fan engagement, and is exploring an international franchise."),
+                       ("Women's flag football", "Exposure at the Super Bowl and an Olympic debut at LA 2028 are set to grow the sport's global popularity and create new opportunities for female athletes."),
+                       ("Esports and college integration", "Universities are adding esports to athletic programs to reach younger audiences, and more college programs now recognize esports as a sport as digital and physical competition converge.")]),
+        ]),
+        dict(id="tech", kicker="Technology", h="Technological disruption and digital transformation", blocks=[
+            ("h3", "Artificial intelligence and automation"),
+            ("p", "According to PwC, AI and machine learning could generate up to $1.6 billion in economic value for the sports industry by 2025. Teams already use AI to optimize performance, predict injuries and personalize fan experiences, and AI analytics are improving sponsorship management and fan interaction with real-time insight."),
+            ("h3", "The emergence of smart stadiums"),
+            ("p", "The smart stadium market is valued at $4.3 billion and growing at a 22.5% CAGR. Stadiums use IoT technology for crowd management and personalized services: SoFi Stadium in Los Angeles uses more than 30,000 IoT sensors so fans can navigate, order food and find parking through mobile apps. Smart stadiums require ongoing investment in infrastructure and technology."),
+            ("h3", "The rise of digital engagement"),
+            ("stats", [("$92.4B", "projected global digital sports media market by 2027 (11.1% CAGR from 2020)"), ("$25B", "projected OTT sports streaming revenue")]),
+            ("p", "Growth is driven by digital consumption, especially on mobile and streaming platforms, and streaming sports viewership is projected to surpass traditional TV broadcasts by 2026."),
+            ("callout", "The takeaway", "Prioritize digital-first strategies, including mobile apps with on-demand content, and invest now in the global, media, athlete and technology shifts that will define the next era of sport."),
+        ]),
+    ],
+)
