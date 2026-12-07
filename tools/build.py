@@ -157,7 +157,7 @@ R = [
  dict(slug="the-future-of-sports", cat="Industry outlook", svc="svc-strategy",
   title="The future of sports",
   short="The future of sports", fig="$500M+", figl="NFL revenue from international games in 2022",
-  credit="Published 2025.",
+  credit="Published January 28, 2025.",
   desc="What college and pro sports leaders should prepare for: globalization, streaming, athlete empowerment, AI and smart stadiums.",
   body=["Sports leaders have to adapt to new technology, new fan habits and social change at once. The report sets out what to prepare for.",
         "Globalization: build local content and partnerships for Asia and Africa as the NFL expands into Ireland, Australia and Spain. Media: streaming becomes the main revenue source, so spread rights across OTT and social. Athletes: they are brands now, and should help shape the sport. Technology: AI, smart stadiums like SoFi with over 30,000 IoT sensors, and digital-first engagement."],

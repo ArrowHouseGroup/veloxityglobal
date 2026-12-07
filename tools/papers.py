@@ -1013,7 +1013,7 @@ PAPERS["flag-football-and-the-nfl"] = dict(
 
 PAPERS["the-future-of-sports"] = dict(
     subtitle="2025 quick-hit strategic ideas",
-    published="2025",
+    published="January 28, 2025",
     contributors=[],
     sources=['PwC. Estimate of the economic value of AI and machine learning in the sports industry by 2025.'],
     sections=[
