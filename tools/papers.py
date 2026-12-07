@@ -1044,3 +1044,61 @@ PAPERS["the-future-of-sports"] = dict(
         ]),
     ],
 )
+
+PAPERS["the-future-of-luxury-licensing-in-sports"] = dict(
+    subtitle="A five-year outlook",
+    published="February 2, 2025",
+    contributors=[],
+    sources=[
+        "Statista. Global sports apparel market growth, 2024–2030.",
+        "McKinsey & Company. Luxury fashion market insights, 2023.",
+        "Business of Fashion. Athleisure and the luxury market, 2023.",
+        "Euromonitor. Women's sports apparel market trends, 2024.",
+        "Grand View Research. Luxury apparel market size, 2023.",
+        "Fortune Business Insights. Luxury goods market analysis, 2023.",
+        "The Cut. VIC clients and spending, 2023.",
+    ],
+    sections=[
+        dict(id="summary", kicker="Abstract", h="Luxury is the fastest-moving corner of licensed apparel", blocks=[
+            ("p", "The luxury licensing sector has emerged as a key growth driver in the broader licensed sports apparel market. This paper explores the current state of luxury licensing in sports apparel, examining its market size, growth trajectory and major players, and projects its potential to 2030. Drawing on industry data, it outlines the factors behind the rise of luxury partnerships in sport and highlights the brands and organizations leading the charge."),
+            ("stats", [("$10B+", "global luxury sports licensing segment, 2024 estimate"), ("$25B", "projected segment size by 2030"), ("150%", "projected growth of the segment")]),
+        ]),
+        dict(id="intro", kicker="Introduction", h="When sports culture met high fashion", blocks=[
+            ("p", "Luxury brands have increasingly turned to sports apparel, recognizing the convergence of sports culture and high-end fashion. The licensed sports apparel market was historically dominated by mainstream brands targeting mass consumers; the entry of luxury labels has introduced a new dynamic that is reshaping the industry."),
+            ("p", "This paper analyzes the luxury licensing segment within sports apparel, examines the key drivers of its growth and projects the market's trajectory to 2030."),
+        ]),
+        dict(id="overview", kicker="Market overview", h="$25 billion by 2030", blocks=[
+            ("stats", [("$180B", "global sports apparel market, 2024"), ("5–6%", "luxury's share of the licensed apparel market"), ("$10B → $25B", "luxury sports licensing, 2024 to 2030")]),
+            ("p", "The global sports apparel market, valued at approximately $180 billion in 2024, is diversifying fast. Luxury licensing, a subset of this market, has expanded rapidly as premium brands capitalize on the growing influence of sports culture on fashion. Luxury sports licensing accounts for roughly 5–6% of the total licensed apparel market, worth around $10 billion globally, and is projected to reach $25 billion by 2030, an increase of over 150%."),
+            ("p", "Growth is driven by the affinity for athleisure, the rising crossover between sports fandom and luxury lifestyle, and distinctive collaborations between iconic luxury brands and sports organizations."),
+        ]),
+        dict(id="drivers", kicker="Key drivers of growth", h="What's driving luxury into sport", blocks=[
+            ("steps", [("The rise of athleisure and cross-industry collaborations", "Athleisure has blurred the line between athletic wear and high fashion, letting luxury brands reach new consumers. Collaborations such as Balenciaga x Adidas and Gucci x The North Face set a precedent for pairing fashion-forward design with sports utility, generating media buzz and lifting consumer interest in luxury sportswear."),
+                       ("It's generational", "Millennials and Gen Z, often called the “athleisure generation,” value both high-end fashion and comfort. As they become the dominant purchasing power, luxury brands are adapting to lifestyles that mix athletic performance with luxury aesthetics.")]),
+        ]),
+        dict(id="players", kicker="Brands", h="Major players in luxury sports licensing", blocks=[
+            ("steps", [("Gucci x The North Face", "One of the most high-profile luxury entries into sport, merging Gucci's signature designs with The North Face's outdoor expertise and blending high fashion with functional gear for a new generation of consumers shaped by fashion and active lifestyles."),
+                       ("Balenciaga x Adidas", "A wide range of apparel and footwear fusing Balenciaga's avant-garde fashion with Adidas' athletic heritage, reimagining “sporty chic” at the crossover of fashion and performance."),
+                       ("Puma", "Traditionally a sportswear brand, Puma has moved into luxury through collaborations with high-end designers and labels, and partnerships with Rihanna and Jay-Z that elevated its status."),
+                       ("Louis Vuitton x NBA", "An NBA-themed collection blending high-end craftsmanship with sports culture, deepening Louis Vuitton's engagement with sport and its presence in luxury sports apparel.")]),
+        ]),
+        dict(id="women-apparel", kicker="Women's sports", h="Women's sports licensed apparel: unlocking growth", blocks=[
+            ("h3", "Changing demographics and consumer behavior"),
+            ("p", "Women's participation in sport continues to rise globally, with female athletes gaining prominence in soccer, tennis, basketball and track and field. Leagues such as the NWSL, WNBA and LPGA are drawing global attention, fueling interest in apparel designed for women. Women's sports fans are investing in both activewear and high-end fashion, and luxury brands that traditionally served men are now targeting women who want style and performance together."),
+            ("h3", "The growth of women's athleisure"),
+            ("p", "Women have led the athleisure shift, and high-end brands are meeting demand for form and function with performance apparel in luxury materials and versatile designs. Demand for licensed apparel tied to women's leagues and teams is particularly strong, a clear opening for women-focused luxury collaborations with sports organizations."),
+            ("stats", [("$30B+", "possible global women's sports apparel market by 2030"), ("13–15%", "projected CAGR for luxury women's sportswear, 2024–2030")]),
+            ("p", "Luxury brands that enter women's licensed sports apparel early are poised to benefit from a growing base of female consumers interested in high-end, performance-driven apparel, in a segment projected to outpace the broader women's sports apparel market."),
+        ]),
+        dict(id="elite", kicker="Growth opportunities", h="Growth opportunities in elite sports", blocks=[
+            ("p", "Traditional team sports dominate licensed apparel, but elite and niche sports such as equestrian, polo and motorsport, particularly Formula 1, offer significant opportunity. Long associated with wealth, exclusivity and sophistication, they are prime candidates for co-branded apparel, accessories and merchandise aimed at high-net-worth audiences."),
+            ("steps", [("Equestrian sports: a growing luxury market", "The Kentucky Derby, Royal Ascot and the FEI World Cup draw growing attention from luxury brands, and equestrian fashion is becoming part of athleisure. The sport is reaching younger, fashion-conscious consumers seeking high-end performance apparel. Hermès and Ralph Lauren are established, with substantial room to grow."),
+                       ("Polo: the sport of kings", "Events such as the Polo World Cup in Dubai and Hurlingham Polo Association events in the U.K. attract the global elite. Exclusive polo clubs are ideal platforms for co-branded tailored shirts, dresses, outerwear and accessories for players and spectators, and tournaments suit limited-edition collections."),
+                       ("Formula 1: speed, luxury and fashion", "Races in Monaco, Singapore and Abu Dhabi attract the world's wealthiest consumers, and Louis Vuitton's partnership with F1 shows how luxury can integrate with motorsport. Demand is growing for tailored jackets, shoes, bags and accessories combining F1 aesthetics and luxury design. Tommy Hilfiger, Hublot and Rolex have made inroads, with further growth expected in Asia and the Middle East.")]),
+        ]),
+        dict(id="conclusion", kicker="Conclusion", h="A $25 billion segment by 2030", blocks=[
+            ("p", "Luxury licensing is a rapidly growing segment of the sports apparel market. As traditional and elite sports evolve and gain global attention, luxury brands are finding more ways to integrate their products into them."),
+            ("callout", "The takeaway", "With strong potential in women's sports and in elite sports like equestrian, polo and Formula 1, luxury sports licensing is poised to reach an estimated $25 billion by 2030. Brands that align strategically with sports organizations, athletes and emerging trends will be well positioned to capture a share."),
+        ]),
+    ],
+)
