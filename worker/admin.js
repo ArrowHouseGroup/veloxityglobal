@@ -288,7 +288,8 @@ export async function handleAdmin(request, env, url, ensureSchema) {
     if (!configured) return page(loginPage(false, false), 503);
     const form = await request.formData().catch(() => null);
     const pw = form && typeof form.get("password") === "string" ? form.get("password") : "";
-    const ok = sameString(await hmac(env.ADMIN_PASSWORD, "pw:" + pw), await hmac(env.ADMIN_PASSWORD, "pw:" + env.ADMIN_PASSWORD));
+    // Ignore stray spaces or line breaks at either end (easy to paste by accident).
+    const ok = sameString(await hmac(env.ADMIN_PASSWORD, "pw:" + pw.trim()), await hmac(env.ADMIN_PASSWORD, "pw:" + String(env.ADMIN_PASSWORD).trim()));
     if (!ok) {
       await new Promise((r) => setTimeout(r, 600)); // slow down guessing
       return page(loginPage(true, true), 401);

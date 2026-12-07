@@ -31,5 +31,9 @@
     }
   ],
 
+  // Keep variables added in the Cloudflare dashboard (like ADMIN_PASSWORD) when
+  // a new version deploys from GitHub, even if they were added as plain text.
+  "keep_vars": true,
+
   "observability": { "enabled": true }
 }
