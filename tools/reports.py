@@ -177,7 +177,7 @@ p{margin:0 0 9pt}
 .pp-chart .lb{font:13px Inter,Arial,sans-serif;fill:#000}
 """
 
-NEW_PAGE = {"dodgers", "angel-city", "action", "leaders", "trust", "conclusion", "swift", "sponsorship", "roi", "sephora", "forward", "stories", "campus", "huddle", "actions", "global", "spend", "startups", "vc", "collectives", "steps", "impact", "licensing", "recommendations", "spending", "charity", "nascar", "takeaways", "greenfield", "outlook", "evolution", "asset-class", "money", "focus", "market", "season", "role", "why", "recs", "revenue", "whys", "investment", "risks", "risks-2", "trends", "overview", "players", "women-apparel", "elite", "projections", "businesses"}
+NEW_PAGE = {"dodgers", "angel-city", "action", "leaders", "trust", "conclusion", "swift", "sponsorship", "roi", "sephora", "forward", "stories", "campus", "huddle", "actions", "global", "spend", "startups", "vc", "collectives", "steps", "impact", "licensing", "recommendations", "spending", "charity", "nascar", "takeaways", "greenfield", "outlook", "evolution", "asset-class", "money", "focus", "market", "season", "role", "why", "recs", "revenue", "whys", "investment", "risks", "risks-2", "trends", "overview", "players", "women-apparel", "elite", "cases", "hire", "pr-stunt", "playbook", "announcement", "post", "projections", "businesses"}
 
 def paper_body_html(r, paper):
     import re

@@ -1102,3 +1102,87 @@ PAPERS["the-future-of-luxury-licensing-in-sports"] = dict(
         ]),
     ],
 )
+
+PAPERS["the-college-gm"] = dict(
+    subtitle="Playbook for success",
+    published="March 5, 2025",
+    contributors=[],
+    sources=[
+        "St. Bonaventure Athletics. Adrian Wojnarowski appointed as GM of men's basketball.",
+        "San Francisco Chronicle. Andrew Luck appointed GM of Stanford football.",
+        "ZipRecruiter. General manager salary in sports.",
+        "USA Today. The growing need for professional GMs in college football and basketball.",
+    ],
+    sections=[
+        dict(id="summary", kicker="Executive summary", h="College athletics needs a business leader on the roster", blocks=[
+            ("p", "As the commercialization of college athletics accelerates, institutions are recognizing the need for dedicated leaders who can integrate athletic performance with business operations. This has led to the creation of the general manager (GM) role, combining traditional management with a deep understanding of media, branding, recruitment and financial strategy. A college GM doesn't just oversee team performance; the role manages the business side of college athletics, including revenue generation, athlete branding and strategic partnerships."),
+        ]),
+        dict(id="intro", kicker="Introduction", h="A new seat in the athletic department", blocks=[
+            ("p", "College athletics is undergoing a profound transformation, driven by new business opportunities, shifting regulation and the rising prominence of name, image and likeness (NIL) compensation. One of the most notable developments is the GM role. Universities historically relied on athletic directors (ADs) to manage every aspect of their programs; as the business has evolved, the GM has emerged to handle the increasingly complex demands of a highly commercialized environment."),
+            ("p", "This research explores the strategic role of GMs in college sports, the revenue opportunities tied to the position and the implications for universities that want to stay competitive. Through high-profile hires such as Adrian Wojnarowski at St. Bonaventure and Andrew Luck at Stanford, it outlines the role's potential value, salary trends, the future of the position and what universities should look for when hiring a GM."),
+        ]),
+        dict(id="role", kicker="The role", h="The role of the general manager in college sports", blocks=[
+            ("h3", "A new leadership paradigm"),
+            ("p", "Athletic directors traditionally focused on team performance, NCAA compliance and managing coaches. NIL compensation, media-driven revenue and the growing importance of fan engagement have changed how programs must be run. GMs blend business expertise with athletic management, managing the intersection of sport and commerce where media rights, NIL deals and sponsorships drive success."),
+            ("steps", [("Athletic program leadership", "Developing competitive programs aligned with broader institutional goals."),
+                       ("Revenue generation", "Maximizing revenue through media rights, sponsorships, ticket sales and NIL partnerships."),
+                       ("Brand development", "Building the athletic brand through media partnerships, digital platforms and athlete-driven marketing."),
+                       ("Innovation and strategy", "Introducing data-driven strategy and technology to improve efficiency and talent management."),
+                       ("Recruitment and talent management", "Leading recruitment of top athletes and coaches and building a sustainable talent pipeline.")]),
+        ]),
+        dict(id="cases", kicker="Case studies", h="High-profile general manager appointments", blocks=[
+            ("p", "A wave of high-profile hires shows how programs are using the GM role to bring media, business and professional experience into college athletics."),
+            ("steps", [("Adrian Wojnarowski · St. Bonaventure University (2024)", "ESPN's NBA insider left media to become GM of St. Bonaventure men's basketball. Known for his deep NBA network and media and branding expertise, his hire reflects the trend toward media-savvy leaders. His role covers NIL opportunities, roster management and partnerships with athletes and the professional game."),
+                       ("Andrew Luck · Stanford University", "The former Stanford quarterback and NFL star became GM of Stanford football, reflecting the university's commitment to bringing high-level professional experience into athletics. Luck manages NIL opportunities, recruits top talent and helps position Stanford as a contender, bridging athletics and the commercial world."),
+                       ("Steph Curry · Davidson College (2025)", "In March 2025 the former Davidson star became assistant GM of Davidson basketball, an active professional athlete taking a leadership role in a college program. His influence and ties to Davidson position him to strengthen recruiting, fan engagement, sponsorship and NIL opportunities, an example of pro athletes helping run the business side of college sports.")]),
+        ]),
+        dict(id="revenue", kicker="Strategic value", h="Revenue opportunities and the strategic value of the GM", blocks=[
+            ("p", "The GM role is built to maximize revenue across college sports, where media deals, NIL and fan engagement drive financial success."),
+            ("steps", [("Media rights and sponsorships", "With television rights a major revenue source, GMs are key to negotiating and managing contracts; a well-executed strategy can secure multimillion-dollar sponsorships and media partnerships."),
+                       ("NIL and athlete branding", "GMs help athletes capitalize on their personal brands, negotiating deals that align with university objectives. Programs that manage NIL well see more revenue through partnerships, merchandise and branded content."),
+                       ("Merchandise and ticket sales", "GMs oversee how teams and athletes are marketed, through alumni, students and national exposure, driving loyalty and attendance.")]),
+        ]),
+        dict(id="hire", kicker="The hire", h="What universities should look for in a GM", blocks=[
+            ("steps", [("Business acumen", "A strong background in business management, marketing and finance to capture revenue and run operations."),
+                       ("Media and branding expertise", "The ability to use media, digital platforms and public relations to raise the university's profile locally and nationally."),
+                       ("Leadership and talent management", "Strong leadership to recruit and manage coaches, players and staff."),
+                       ("Understanding of the evolving landscape", "Deep familiarity with NIL, media rights and emerging fan engagement trends."),
+                       ("Network and industry connections", "Relationships with professional athletes, business leaders and media.")]),
+            ("h3", "Salary trends"),
+            ("stats", [("$65,026", "average annual salary for a GM in the sports industry (2025)"), ("$138,231", "average GM salary reported for higher-profile roles"), ("$70K", "reported annual salary for Adrian Wojnarowski")]),
+            ("p", "Compensation varies with a program's size, media exposure and revenue potential. In theory, high-profile GMs would command salaries far above average because of their celebrity and business acumen, yet Wojnarowski's salary is reported at $70,000 a year."),
+            ("h3", "The future outlook"),
+            ("p", "The GM is expected to become standard in athletic departments, especially at high-profile programs, as demand rises, fueled by:"),
+            ("list", ["Media expansion: GMs will negotiate increasingly lucrative media rights deals.",
+                      "NIL evolution: GMs will help athletes navigate NIL and maximize program revenue.",
+                      "Talent management: recruiting and building sustainable programs remain essential.",
+                      "Strategic innovation: GMs will lead data-driven strategy and technology on and off the field."]),
+        ]),
+        dict(id="pr-stunt", kicker="The debate", h="Is the GM role just a PR stunt?", blocks=[
+            ("p", "Some critics see the GM role as a PR stunt designed to attract attention. The evidence suggests otherwise: Adrian Wojnarowski, Steph Curry and Andrew Luck show the tangible impact these leaders can have on revenue, brand recognition and modernizing operations. Executed well, the GM role can catalyze long-term growth as college sports evolve."),
+            ("h3", "Maximizing public relations with a GM appointment"),
+            ("p", "A high-profile GM hire is a chance to enhance the university's public image, strengthen brand equity and drive engagement across stakeholders. The announcement needs careful planning, with a PR strategy aligned to the athletic department's goals, the university's mission and the expectations of alumni, students, media and sponsors. Veloxity Global's playbook follows."),
+        ]),
+        dict(id="playbook", kicker="VG playbook · Pre-announcement", h="Laying the groundwork for success", blocks=[
+            ("steps", [("Define clear objectives for the hire", "Clarify whether the hire is about team performance, new revenue through media and NIL, or the athletic brand, and build a compelling narrative stakeholders will believe."),
+                       ("Align the GM's brand with university values", "Leverage the GM's credibility, reputation and connection to the university, tied to its academic and athletic strengths, so the hire reads as strategic rather than a publicity stunt."),
+                       ("Engage key stakeholders early", "Involve athletic directors, coaches, alumni, student athletes and major donors early to secure buy-in, gather insight and turn them into advocates."),
+                       ("Develop a comprehensive PR plan", "Timing and channels that avoid clashing with major events and maximize reach; key messages on the GM's qualifications, achievements and vision; and media partnerships with local, regional and national outlets set up in advance."),
+                       ("Create teasers and build anticipation", "Social posts, behind-the-scenes content and interviews with coaches or ADs about the program's vision, so fans, alumni and students greet the news with enthusiasm.")]),
+        ]),
+        dict(id="announcement", kicker="VG playbook · Announcement day", h="Executing the strategy", blocks=[
+            ("steps", [("Put the GM's personal brand at the center", "Coordinate posts on the GM's own channels, national media interviews and a livestreamed press conference, and weave in the GM's story and connection to the university."),
+                       ("Host a high-profile press conference", "Bring together university leadership, the AD, coaches and the GM, with room for media questions. The GM should set out a positive, collaborative vision for student athletes, alumni and fans."),
+                       ("Use social media for immediate impact", "Follow up at once across X, Instagram, Facebook and LinkedIn with press conference highlights, quotes, behind-the-scenes video and calls to action such as following the GM's journey or joining a live Q&A."),
+                       ("Activate alumni and fan networks", "Give fans shareable posts, video and press clippings, and highlight notable alumni reactions.")]),
+        ]),
+        dict(id="post", kicker="VG playbook · Post-announcement", h="Sustaining momentum", blocks=[
+            ("steps", [("Ongoing media engagement", "Interviews, guest columns, feature stories and regular updates on the GM's progress and impact."),
+                       ("Monitor and manage public perception", "Track coverage, social conversation and alumni reaction, and address concerns transparently while reinforcing the rationale for the hire."),
+                       ("Engage the community and student athletes", "Organize events where the GM meets student athletes, faculty and fans to build relationships and trust.")]),
+            ("h3", "Conclusion and recommendations"),
+            ("p", "The college GM is no longer a novelty; it is becoming a critical leadership position. Through effective leadership, GMs can maximize revenue, enhance brand value and keep programs competitive in an increasingly commercialized environment."),
+            ("callout", "What's next", "Hire for business acumen, media expertise and a deep understanding of the evolving college landscape. Institutions that invest in the GM role now will have a distinct advantage in the new era of college sports."),
+        ]),
+    ],
+)
