@@ -795,3 +795,120 @@ PAPERS["white-paper-womens-sports-in-2025"] = dict(
         ]),
     ],
 )
+
+PAPERS["youth-sports-psychologists"] = dict(
+    subtitle="Rising demand and the investment by parents",
+    published="March 20, 2025",
+    contributors=[],
+    sources=[
+        'American Psychological Association (APA). (n.d.). "How to become a psychologist." apa.org/education-career/guide',
+        'National Association of Sports Psychology (NASP). (2022). "Youth sports and mental health: the rising role of sports psychologists." nasp.org',
+        'Bureau of Labor Statistics (BLS). (2024, January 4). "Psychologists." U.S. Department of Labor. bls.gov/ooh/life-physical-and-social-science/psychologists.htm',
+        'American Academy of Pediatrics (AAP). (2021). "Mental health in youth sports: addressing the growing need." pediatrics.aappublications.org',
+        'NCAA. (2023). "NIL and the future of college sports: the new era of college athletics and its impact on mental health." ncaa.org',
+    ],
+    sections=[
+        dict(id="summary", kicker="Executive summary", h="Youth sports got serious. So did the mental side", blocks=[
+            ("p", "The increasing intensity of youth sports, driven by the rise of travel leagues, specialized training and early specialization, has created a growing need for sports psychologists. As competition at the youth level becomes more demanding, parents are increasingly investing in the mental well-being and performance of their children through sports psychology. This white paper examines the expanding role of sports psychology in youth sports, the financial commitment parents are making, and the broader implications for the sports business landscape, including how NIL is affecting the mental health of younger athletes."),
+            ("stats", [("$10K", "a year spent by parents of elite athletes on private coaching and mental performance"), ("1 in 5", "children in the U.S. experience mental health challenges (AAP)"),
+                       ("30%", "of youth athletes report high levels of stress related to their sport (APA, 2021)")]),
+        ]),
+        dict(id="intro", kicker="Introduction", h="The intersection of sports and mental health", blocks=[
+            ("p", "Youth sports have evolved dramatically over the past several decades, particularly with the rise of travel and elite leagues. Sports psychology was once reserved for professional or elite athletes; it has become an essential service for young athletes. The pressures placed on them, together with growing awareness of mental health challenges, have made sports psychologists a critical part of training programs at all levels."),
+            ("p", "With the increasing emphasis on competition, many parents are investing substantial amounts in mental performance support, understanding that mental resilience is as crucial as physical training. The new landscape of NIL rights also introduces mental health considerations that sports psychologists must address. This paper explores how NIL affects the growing market for sports psychology, the financial investments parents are making, and the reasons behind rising demand."),
+        ]),
+        dict(id="role", kicker="The shift", h="The growing role of sports psychologists in youth sports", blocks=[
+            ("h3", "The shift to elite-level youth sports"),
+            ("p", "Early specialization is now the norm, particularly in gymnastics, swimming, tennis and soccer, where athletes are expected to perform at elite levels by their teenage years. This has brought significant mental and emotional challenges as well as physical ones."),
+            ("p", "Performance anxiety, fear of failure and burnout are increasingly common in athletes as young as 10. A 2021 American Psychological Association study found that 30% of youth athletes report high levels of stress related to their sport. As a result, sports psychology has evolved from a niche service for elite athletes into a necessary support system for any athlete aiming for high performance."),
+            ("h3", "Mental health and performance: the psychological edge"),
+            ("p", "Parents and coaches increasingly recognize the connection between mental health and athletic performance. A sports psychologist helps athletes develop resilience, focus and confidence, and manage the pressure of high-level competition. Demand is growing not just for injury recovery or mental health issues but as a way to optimize performance and well-being."),
+            ("p", "Research shows that mental skills such as goal setting, visualization and relaxation techniques can significantly enhance performance, and more programs, from youth leagues to elite teams, are integrating sports psychologists into their training."),
+        ]),
+        dict(id="money", kicker="The financial commitment", h="What parents are spending: the price of success", blocks=[
+            ("stats", [("$10K", "a year for private coaching and mental performance training"), ("$300", "an hour for sports psychology services"), ("$3K", "a week for elite sports camps")]),
+            ("p", "Parents are willing to invest in private sports psychology to make sure their children are mentally prepared for competition. According to the National Association of Sports Psychology (NASP), parents now spend $2,000 to $10,000 a year on private coaching and mental performance training, depending on the sport, the athlete's level and the region."),
+            ("p", "For elite athletes in gymnastics, tennis or competitive swimming, the numbers can be much higher. Sports psychologists charge $100 to $300 per session, and athletes often need several sessions a month, covering performance enhancement, injury recovery support and emotional resilience training."),
+            ("p", "Elite training programs, often called sports camps, are also rising in cost, with some charging upwards of $3,000 a week. Many now include mental training modules, and parents see them as a necessary investment in their child's athletic future."),
+        ]),
+        dict(id="why", kicker="The motivation", h="Why parents are investing in sports psychology", blocks=[
+            ("steps", [("Improving performance", "As competition in travel and club sports grows fiercer, parents want every advantage. Sports psychology boosts performance through techniques that build focus, mental toughness and the ability to cope with pressure."),
+                       ("Managing stress and anxiety", "Many young athletes feel anxiety before and during competition. Sports psychologists teach mindfulness, relaxation exercises and cognitive reframing to help them stay calm and focused."),
+                       ("Mental health and well-being", "The American Academy of Pediatrics reports that one in five children experience mental health challenges, and competitive sport can add to them. Parents turn to sports psychologists for help with burnout, depression and the toll of injury recovery."),
+                       ("Long-term athletic career development", "In sports where early specialization is often required, such as gymnastics and tennis, parents see sports psychologists as key partners in managing the demands of elite training and keeping athletes healthy and motivated.")]),
+        ]),
+        dict(id="focus", kicker="The whys", h="Where youth sports psychologists focus", blocks=[
+            ("p", "Youth sports psychologists work across several areas to help young athletes perform, manage stress and stay mentally healthy:"),
+            ("table", ["Area", "Goal", "Methods"], [
+                ["Managing anxiety and stress", "Manage performance-related stress, anxiety and nervousness", "Relaxation techniques (deep breathing, mindfulness), cognitive-behavioral strategies, stress management exercises"],
+                ["Focus and concentration", "Stay mentally focused in practice and competition", "Blocking out distractions, staying present, mental imagery and mindfulness"],
+                ["Coping with failure and setbacks", "Handle mistakes, losses and setbacks in a healthy way", "Resilience training, reframing negative thinking, coping strategies"],
+                ["Teamwork and communication", "Strong relationships and communication within teams", "Open communication, conflict resolution, leadership development"],
+                ["Mental toughness and resilience", "Face adversity, pressure and high-stakes situations", "Embracing challenges, learning from failure, focus on long-term progress"],
+                ["Balancing sports and life", "Balance sport with school and personal life", "Time management, burnout prevention, sustainable motivation"],
+                ["Performance pressure", "Handle pressure from coaches, parents or themselves", "Process over outcome, staying calm, managing emotional ups and downs"],
+                ["Injury recovery and mental health", "Support recovery physically and mentally", "Staying strong through rehab, addressing frustration or depression, a positive outlook"]]),
+        ]),
+        dict(id="nil-youth", kicker="NIL", h="The impact of NIL rights on youth sports psychology", blocks=[
+            ("p", "NIL lets student athletes profit from their name, image and likeness. It is a huge step forward for college athletes, but it also brings new pressures and mental health challenges. As young athletes deal with endorsement deals, social media exposure and public scrutiny, their mental health will need more attention from sports psychologists."),
+            ("p", "As youth athletes watch college athletes profit from NIL, they may feel they need to perform at higher levels, earlier in their careers, which could increase anxiety and burnout. Athletes may start to see themselves not just as competitors but as future brands, adding pressure."),
+            ("steps", [("Social media pressure", "As athletes become more aware of how social media affects their image, they may experience added anxiety or self-doubt."),
+                       ("Performance anxiety", "Being seen as a potential future NIL earner can heighten anxiety, knowing that success on the field could translate directly into financial success off it."),
+                       ("Mental health strain", "The spotlight may amplify existing struggles, making access to mental health resources such as sports psychologists even more critical.")]),
+        ]),
+        dict(id="market", kicker="Market potential", h="The market potential for sports psychology", blocks=[
+            ("stats", [("14%", "projected growth in demand for psychologists, 2021–2031 (BLS)"), ("181,700", "psychologists employed in the U.S."), ("200+", "sports psychologists employed in the U.S. (2025)")]),
+            ("p", "According to the Bureau of Labor Statistics, demand for psychologists is expected to grow 14% from 2021 to 2031, faster than the average for all occupations. Sports psychology is a growing niche within the field, and with more parents investing in their children's mental and emotional well-being, plus the added pressures of NIL, it is likely to grow even faster."),
+            ("p", "Estimating the exact number of practicing sports psychologists is difficult because specific data is limited. Available figures suggest just over 200 are employed in the U.S., a tiny share (about 0.1%) of the roughly 181,700 psychologists in the country, leaving significant room for supply to grow to meet demand."),
+        ]),
+        dict(id="conclusion", kicker="Conclusion", h="A rapidly expanding business", blocks=[
+            ("p", "The business of sports psychology in youth sports is expanding rapidly as more parents recognize the essential role of mental health in athletic performance. Parents are making substantial investments in private sports psychology so their children can handle competitive pressure, manage stress and perform at their best."),
+            ("callout", "The takeaway", "NIL is likely to heighten demand further as athletes face new pressures to perform and stay well in the public eye. The growth of sports psychology is reshaping youth sports and creating new business opportunities for professionals in the field."),
+        ]),
+    ],
+)
+
+PAPERS["white-paper-2024-holiday-team-stores-look-back"] = dict(
+    subtitle="Strategic outlook for 2025",
+    published="January 2025",
+    contributors=[("Veloxity Global research team", "Research and analysis")],
+    sources=[
+        'Fact.MR. (2022). "Licensed sports merchandise market."',
+        'Grand View Research. (2022). "Licensed sports merchandise market outlook."',
+        'National Association of College Stores (NACS). (2019). "Campus store market data."',
+    ],
+    sections=[
+        dict(id="summary", kicker="Executive summary", h="A season of wins, misses and lessons for 2025", blocks=[
+            ("p", "The 2024 holiday sales season brought a mix of successes and opportunities for growth in licensed apparel and university team stores. As retail competition intensifies, partnerships between universities and vendors and ecommerce team store providers must learn from industry trends and operational missteps to capitalize on the 2025 season. This white paper outlines strategic insights from the 2024 season, explores parallels with broader retail practice, and gives actionable recommendations for driving university team store revenue in the year ahead."),
+        ]),
+        dict(id="market", kicker="Market overview", h="The university team store market", blocks=[
+            ("p", "University team stores operate within the broader licensed sports merchandise industry, valued at approximately $34.45 billion globally in 2022. In the United States the market generated around $15.19 billion in 2022 and is projected to reach $22.57 billion by 2030, a compound annual growth rate of 5.1% from 2023 to 2030."),
+            ("stats", [("$22.6B", "projected U.S. licensed sports merchandise market in 2030"), ("5.1%", "CAGR, 2023–2030"),
+                       ("$720K", "estimated annual ecommerce sales per U.S. college store"), ("10–20%", "of that paid to athletic programs through revenue sharing and royalties")]),
+            ("p", "Specific data on university team stores is limited, but the National Association of College Stores (NACS) estimates that nearly 4,000 campus stores serve the U.S. collegiate retail market. Average annual sales per store were about $2.4 million in 2018–2019, and more than 30% of that is now attributed to ecommerce: roughly $720,000 per store each year. Between 10% and 20% of that goes to athletic programs through revenue-sharing agreements and royalties, a substantial boost that strengthens partnerships between schools and vendors."),
+            ("p", "That figure is projected to grow as schools and vendors improve their digital platforms and marketing, underscoring ecommerce's role in future revenue growth."),
+        ]),
+        dict(id="players", kicker="Major players", h="Who runs and supplies the team store", blocks=[
+            ("pair", ("Team store providers", "Legends: an innovative approach to fan engagement, delivering tailored merchandise and retail experiences. Fanatics: the leading online retailer of licensed sports merchandise, operating many universities' official online stores. Follett: runs campus bookstores and manages in-store and online merchandise for numerous universities. Rally House (rising): a regional retailer of collegiate and local sports merchandise combining stores and ecommerce."),
+                     ("Sideline brands", "Nike: supplies merchandise to many university team stores and holds exclusive partnerships with several institutions. Adidas: provides branded merchandise and team uniforms to multiple universities. Under Armour: performance apparel, with agreements to supply athletic wear and fan merchandise to several universities.")),
+        ]),
+        dict(id="season", kicker="Holiday 2024", h="Season wins and misses", blocks=[
+            ("p", "The expanded College Football Playoff created a unique sales opportunity in 2024. With Selection Sunday falling the week after Thanksgiving, CFP and bowl team stores saw an extra surge on top of Black Friday and Cyber Monday. Some vendors and retailers were ready for the demand; others missed the mark because of inventory or logistics problems."),
+            ("pair", ("Key wins", "Conference championship momentum: title winners saw immediate merchandise spikes, and championship gear stayed a top seller. Instant gratification: schools and providers must be ready to release championship merchandise within seconds of the win, online, in store and in venue. Youth camps and ticket bundles: bundles of camp registration, tickets and gear drove engagement and diversified revenue. Cross-selling: a few schools linked ticket sales with apparel promotions, lifting loyalty and average order value."),
+                     ("Significant misses", "Bowl game merchandise: vendors including Fanatics and Follett missed chances to market bowl gear early, leading to stockouts and unhappy customers. Olympic sports overlooked: conference runs and national championships in sports like soccer and volleyball were underused as testing grounds, despite strong fan engagement. Underwhelming ecommerce integration: many schools lacked dynamic integration between the athletics site and the team store.")),
+        ]),
+        dict(id="revenue", kicker="Opportunities", h="Revenue-generating opportunities", blocks=[
+            ("steps", [("Use back-to-school as a holiday test", "Launch early limited-time discounts on bundled gear and tickets to gauge interest and price sensitivity; use back-to-school sales data to plan inventory for high-demand items; partner with athletics to build team branding into campus events and orientation."),
+                       ("Integrate with the athletics site (e.g. SIDEARM)", "Splash pages for major events combining tickets, merchandise and donations; A/B testing of pricing and promotions; seamless mobile checkout to capture impulse buyers; a “Shop now” button on marketing assets, which schools find drives more transactions."),
+                       ("Capitalize on championship success", "Invest in supply chain logistics to deliver gear immediately after wins; use Olympic sports successes to test merchandise launches and build playbooks for football and basketball; run event-specific campaigns for championships and bowl games in real time."),
+                       ("Cross-sell", "Pair apparel with ticket packages for key games through segmented campaigns, with exclusive discounts or early access for high-value buyers. Promote youth camps as holiday gifts bundled with gear, and offer camp discounts with premium game-day tickets or season passes.")]),
+        ]),
+        dict(id="recs", kicker="Recommendations", h="Recommendations for schools in 2025", blocks=[
+            ("steps", [("Strengthen vendor partnerships", "Demand more proactive strategies from vendors like Fanatics and Follett, especially for bowl merchandise and Olympic sports gear."),
+                       ("Integrate retail and athletics", "Build cross-functional teams to align marketing across merchandise, tickets and events."),
+                       ("Invest in data analytics", "Use insights from back-to-school and Olympic sports sales to refine strategy for high-traffic seasons."),
+                       ("Enhance fan engagement", "Focus on community-building initiatives such as youth camps and alumni programs that foster long-term loyalty.")]),
+            ("callout", "The takeaway", "The 2024 holiday season showed the potential for growth in licensed apparel and university team stores, provided schools and vendors close key operational and strategic gaps. By adopting broader retail practices, leveraging winning moments and improving ecommerce, stakeholders can set up a highly successful 2025."),
+        ]),
+    ],
+)
