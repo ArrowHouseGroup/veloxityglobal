@@ -27,7 +27,12 @@ h1{font-size:38pt;margin:0;max-width:6.6in}
 .arena svg{width:100%;height:auto;display:block}
 .sec{fill:rgba(255,255,255,.07)}.sec.on{fill:rgba(255,255,255,.13)}
 .ct{fill:#8f8a93;font:500 13px Inter}
-.cfoot{position:absolute;left:.75in;right:.75in;bottom:.6in;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.25);padding-top:.18in}
+.ctitle{position:absolute;left:.75in;right:1in;bottom:1.6in;border-left:3px solid #a38fae;padding-left:.35in}
+.clabel{color:#a38fae;font-weight:600;font-size:12pt;letter-spacing:.02em;margin-bottom:.18in}
+.ctitle h1{font-size:40pt;max-width:none;margin:0 0 .25in}
+.csub{font-size:13pt;color:#fff}
+.cdate{font-size:11pt;color:#b4afb7;margin-top:6pt}
+.cfoot{position:absolute;left:.75in;right:.75in;bottom:.6in;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.25);padding-top:.18in;font-size:9pt;color:#b4afb7}
 .cfig{font-size:40pt;line-height:1}
 .cfl{color:#b4afb7;max-width:3in;font-size:10pt;margin-top:6px}
 .cmeta{text-align:right;color:#b4afb7;font-size:9pt}
@@ -58,9 +63,8 @@ ol li::before{content:counter(c);position:absolute;left:0;font-family:"Archivo B
 .contact{position:absolute;left:.75in;right:.75in;bottom:.45in;display:flex;justify-content:space-between;font-size:9.5pt}
 """
 
-def report_html(i, r):
+def report_html(i, r, sub=None, date=None):
     svc = next(s for s in B.SERVICES if s[0] == r["svc"])
-    arena = B.resolve(B.track_svg(labels_on=False, hi=HI[r["svc"]], court_label="Veloxity Global research"), "static")
     stats = "".join('<div class="st"><b>%s</b><span>%s</span></div>' % (E(a), E(b)) for a, b in r.get("stats", []))
     paras = "".join("<p>%s</p>" % E(p) for p in r["body"])
     credit = '<p class="credit">%s</p>' % E(r["credit"]) if r.get("credit") else ""
@@ -70,11 +74,9 @@ def report_html(i, r):
     svc_li = "".join("<li>%s</li>" % E(x) for x in svc[3][:7])
     return """<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body>
 <section class="pg blk">
-  <div class="top"><div class="logo"><i></i>VELOXITY GLOBAL</div><div>White paper · Research series</div></div>
-  <div class="cat">%s</div>
-  <h1 class="d">%s</h1>
-  <div class="arena">%s</div>
-  <div class="cfoot"><div><div class="d cfig">%s</div><div class="cfl">%s</div></div><div class="cmeta">veloxityglobal.com/%s</div></div>
+  <div class="top"><div class="logo"><i></i>VELOXITY GLOBAL</div></div>
+  <div class="ctitle"><div class="clabel">White paper</div><h1 class="d">%s</h1><div class="csub">%s</div>%s</div>
+  <div class="cfoot"><span>www.veloxityglobal.com</span><span>The very best the sports industry has to offer.</span></div>
 </section>
 <section class="pg">
   <div class="run"><span>Veloxity Global · %s</span><span>02</span></div>
@@ -99,7 +101,7 @@ def report_html(i, r):
   <div class="mark">VELOXITY<span>.</span></div>
   <div class="contact"><b>info@veloxityglobal.com</b><span>veloxityglobal.com/contact</span></div>
 </section>
-</body></html>""" % (CSS, E(r["cat"]), E(r["title"]), arena, E(r["fig"]), E(r["figl"]), r["slug"],
+</body></html>""" % (CSS, E(r["title"]), E(sub or r["cat"]), ('<div class="cdate">Published %s</div>' % E(date)) if date else "",
                      E(r["short"]), paras, credit, E(r["fig"]), E(r["figl"]), stats,
                      E(r.get("covers_h", "What the full report covers")), covers,
                      E(r["short"]), E(svc[1]), svc_li, more_li)
@@ -187,12 +189,10 @@ def paper_body_html(r, paper):
 
 def cover_and_back(r, paper):
     """Cover and back page reuse the brief's design; returns (cover html, back html)."""
-    full = report_html(B.R.index(r), r)
+    full = report_html(B.R.index(r), r, sub=paper["subtitle"], date=paper["published"])
     head, rest = full.split("<section class=\"pg blk\">", 1)
     cover, rest = rest.split("</section>", 1)
     back = rest.split("<section class=\"pg stn\">", 1)[1].split("</section>", 1)[0]
-    cover = cover.replace('<div class="cat">%s</div>' % E(r["cat"]), '<div class="cat">%s \u00b7 %s</div>' % (E(paper["subtitle"]), E(r["cat"])))
-    cover = cover.replace("White paper · Research series", "White paper · Published %s" % E(paper["published"]))
     back = back.replace('<div class="run" style="border-color:#000"><span>Veloxity Global · %s</span><span>03</span></div>' % E(r["short"]), "")
     return (head + '<section class="pg blk">' + cover + "</section></body></html>",
             head + '<section class="pg stn">' + back + "</section></body></html>")
