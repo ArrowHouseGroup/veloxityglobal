@@ -502,6 +502,28 @@ def scale_svg(items, size=320):
     return ('<svg viewBox="0 0 %d %d" class="pp-svg" role="img" aria-label="Squares drawn to scale: %s">%s</svg>'
             % (size, size, E("; ".join("%s %s" % (l, n) for l, _, n in items)), "".join(out)))
 
+def lines_svg(title, start, series, y0=2025, y1=2045):
+    """Exponential growth curves from start to each end value; direct labels at the right."""
+    W, H, ml, mr, mt, mb = 640, 330, 44, 168, 14, 34
+    top = max(v for _, v in series)
+    ymax = 10 * (int(top / 10) + 1)
+    X = lambda yr: ml + (yr - y0) / (y1 - y0) * (W - ml - mr)
+    Y = lambda v: mt + (1 - v / ymax) * (H - mt - mb)
+    inks = ["#b9aac2", "#7d6a88", "#000"]
+    g = []
+    for t in range(0, ymax + 1, 10):
+        g.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#e6e3e8"/><text x="%d" y="%.1f" text-anchor="end" class="ax">$%dB</text>' % (ml, W - mr, Y(t), Y(t), ml - 8, Y(t) + 4, t))
+    for yr in range(y0, y1 + 1, 5):
+        g.append('<text x="%.1f" y="%d" text-anchor="middle" class="ax">%d</text>' % (X(yr), H - 10, yr))
+    for (label, end), ink in zip(series, inks):
+        r = (end / start) ** (1 / (y1 - y0))
+        pts = " ".join("%.1f,%.1f" % (X(yr), Y(start * r ** (yr - y0))) for yr in range(y0, y1 + 1))
+        g.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="2.5" stroke-linejoin="round"><title>%s: $%gB in %d to $%gB in %d</title></polyline>' % (pts, ink, E(label), start, y0, end, y1))
+        g.append('<circle cx="%.1f" cy="%.1f" r="4" fill="%s"/><text x="%.1f" y="%.1f" class="lb"><tspan font-weight="700">$%gB</tspan> %s</text>' % (X(y1), Y(end), ink, X(y1) + 10, Y(end) + 4, end, E(label.split(",")[0])))
+    legend = "".join('<span><i style="background:%s"></i>%s</span>' % (ink, E(l)) for (l, _), ink in zip(series, inks))
+    return ('<figure class="pp-lines"><figcaption><b>%s</b></figcaption><div class="pp-legend">%s</div><div class="pp-chart"><svg viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg></div></figure>'
+            % (E(title), legend, W, H, E("%s. %s" % (title, "; ".join("%s: $%gB to $%gB" % (l, start, v) for l, v in series))), "".join(g)))
+
 def render_paper(slug, paper, link=lambda s: s):
     """HTML for every section of a full white paper (shared by the web page and the PDF)."""
     out = []
@@ -528,6 +550,12 @@ def render_paper(slug, paper, link=lambda s: s):
                 out.append('<div class="pp-q"><span>Open question for the reader</span><p>%s</p></div>' % E(b[1]))
             elif t == "pair":
                 out.append('<div class="pp-pair">%s</div>' % "".join('<div><h3>%s</h3><p>%s</p></div>' % (E(a), E(c)) for a, c in (b[1], b[2])))
+            elif t == "table":
+                head = "".join("<th>%s</th>" % E(h) for h in b[1])
+                rows = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % E(c) for c in row) for row in b[2])
+                out.append('<div class="pp-tablewrap"><table class="pp-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (head, rows))
+            elif t == "lines":
+                out.append(lines_svg(b[1], b[2], b[3]))
             elif t == "scale":
                 rows = "".join('<li><i class="sw%d"></i><b>%s</b> %s</li>' % (n, E(l), E(note)) for n, (l, _, note) in enumerate(b[1]))
                 out.append('<figure class="pp-scale"><figcaption><b>Putting the action into perspective.</b> Each square\'s area is drawn to true scale.</figcaption>'
@@ -582,6 +610,19 @@ PAPER_CSS = """
 .pp-src{margin:0;padding-left:20px;font-size:14px;color:#3a3a3a}
 .pp-src li{margin:0 0 6px}
 @media(max-width:600px){.pp-scale-in{grid-template-columns:minmax(0,1fr)}}
+.pp-tablewrap{overflow-x:auto;margin:6px 0 20px}
+.pp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+.pp-table th{text-align:left;font-weight:700;border-bottom:2px solid var(--c);padding:8px 12px 8px 0;vertical-align:bottom}
+.pp-table td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+.pp-table td:first-child{font-weight:600}
+.pp-lines{margin:8px 0 18px;padding:20px;border:1px solid var(--line)}
+.pp-lines figcaption{margin:0 0 8px}
+.pp-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--g);margin-bottom:6px}
+.pp-legend i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}
+.pp-chart{overflow-x:auto}
+.pp-chart svg{display:block;width:100%;min-width:520px;height:auto}
+.pp-chart .ax{font:13px Archivo,Arial,sans-serif;fill:#5c5751}
+.pp-chart .lb{font:14px Archivo,Arial,sans-serif;fill:#000}
 .toc{list-style:none;margin:0;padding:0;border-top:2px solid var(--c)}
 .toc a{display:block;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
 .toc a:hover{text-decoration:underline}

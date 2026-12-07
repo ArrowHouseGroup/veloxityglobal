@@ -155,9 +155,21 @@ p{margin:0 0 9pt}
 .pp-src{margin:0;padding-left:14pt;font-size:8.6pt;color:#333}
 .pp-src li{margin:0 0 3pt}
 .pp-end{break-before:page}
+.pp-tablewrap{margin:4pt 0 12pt;break-inside:avoid}
+.pp-table{width:100%;border-collapse:collapse;font-size:8.8pt}
+.pp-table th{text-align:left;font-weight:700;border-bottom:2px solid #000;padding:5pt 8pt 5pt 0;vertical-align:bottom}
+.pp-table td{border-bottom:1px solid var(--line);padding:6pt 8pt 6pt 0;vertical-align:top}
+.pp-table td:first-child{font-weight:600}
+.pp-lines{margin:6pt 0 12pt;padding:12pt;border:1px solid var(--line);break-inside:avoid}
+.pp-lines figcaption{margin:0 0 4pt}
+.pp-legend{display:flex;gap:4pt 14pt;font-size:8.6pt;color:var(--g);margin-bottom:4pt}
+.pp-legend i{display:inline-block;width:12pt;height:2.5pt;margin-right:4pt;vertical-align:middle}
+.pp-chart svg{display:block;width:100%;height:auto}
+.pp-chart .ax{font:12px Inter,Arial,sans-serif;fill:#5c5751}
+.pp-chart .lb{font:13px Inter,Arial,sans-serif;fill:#000}
 """
 
-NEW_PAGE = {"dodgers", "angel-city", "action", "leaders"}
+NEW_PAGE = {"dodgers", "angel-city", "action", "leaders", "swift", "sponsorship", "roi", "sephora", "forward"}
 
 def paper_body_html(r, paper):
     html = B.render_paper(r["slug"], paper)
