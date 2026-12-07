@@ -68,9 +68,9 @@ R = [
   stats=[("$1.5B → $28B", "women's sports revenue, 2025 to 2045 (projection)"), ("2–3×", "earned-media ROI vs. traditional campaigns"), ("66%", "engage by watching or playing")],
   covers=["Gen Z women and sports", "Purpose-driven branding and returns", "Case study: Sephora's play for Gen Z women fans"]),
  dict(slug="nil-entrepreneur-services-trend", cat="NIL", svc="svc-nil",
-  title="Entrepreneur services for student athletes: an emerging NIL trend",
+  title="How entrepreneur services are shaping the next wave of NIL programming",
   short="Entrepreneur services and NIL", fig="17.7%", figl="of student athletes take 85–90% of NIL earnings",
-  credit="With insight from Brandon Wimbush, former Notre Dame quarterback and MOGL co-founder, and Haneen Rashwan, Baylor's Director of NIL Administration.",
+  credit="Published April 24, 2025. With thanks to Haneen Rashwan, Baylor's Director of NIL Administration; Brandon Wimbush, former Notre Dame quarterback and startup founder; and Baylor athletes Devin Turner and Cole Posey.",
   desc="How universities are adding entrepreneurship programs to NIL, with examples from Baylor, Texas and Arizona State.",
   body=["Most NIL money goes to a small group of athletes, mostly in football and men's basketball. That gap is pushing schools to help every athlete build a business, not just sign deals.",
         "The report profiles Baylor's NILXCEL, with mentorship, legal help and financial guidance through Startup Waco and GXG; the Texas One Fund; and Arizona State's Student Athlete Venture Studio with GoDaddy, which serves over 650 athletes. It also follows athletes who built companies, including Devin Turner (Blessing Packs) and Cole Posey (Hondo Hat Co.).",
@@ -564,7 +564,11 @@ def render_paper(slug, paper, link=lambda s: s):
         out.append("</section>")
     src = "".join("<li>%s</li>" % E(x) for x in paper["sources"])
     con = "".join('<div><h3>%s</h3><p>%s</p></div>' % (E(n), E(d)) for n, d in paper["contributors"])
-    out.append('<section class="pp-sec pp-end" id="%s-contributors"><span class="pp-k">Contributors</span><div class="pp-steps">%s</div>'
+    if con:
+        con = '<span class="pp-k">Contributors</span><div class="pp-steps">%s</div>' % con
+    if paper.get("thanks"):
+        con += '<span class="pp-k">Thank you</span><p>%s</p>' % E(paper["thanks"])
+    out.append('<section class="pp-sec pp-end" id="%s-contributors">%s'
                '<h3 class="pp-h3">Sources</h3><ol class="pp-src">%s</ol><p class="pp-note">Published %s by Veloxity Global.</p></section>' % (slug, con, src, E(paper["published"])))
     return "".join(out)
 

@@ -176,7 +176,7 @@ p{margin:0 0 9pt}
 .pp-chart .lb{font:13px Inter,Arial,sans-serif;fill:#000}
 """
 
-NEW_PAGE = {"dodgers", "angel-city", "action", "leaders", "trust", "conclusion", "swift", "sponsorship", "roi", "sephora", "forward"}
+NEW_PAGE = {"dodgers", "angel-city", "action", "leaders", "trust", "conclusion", "swift", "sponsorship", "roi", "sephora", "forward", "stories", "campus", "huddle", "actions"}
 
 def paper_body_html(r, paper):
     import re
