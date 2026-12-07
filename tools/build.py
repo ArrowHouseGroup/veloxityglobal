@@ -550,7 +550,7 @@ def render_paper(slug, paper, link=lambda s: s):
             elif t == "steps":
                 out.append('<div class="pp-steps">%s</div>' % "".join('<div><h3>%s</h3><p>%s</p></div>' % (E(a), E(c)) for a, c in b[1]))
             elif t == "stats":
-                out.append('<div class="pp-stats">%s</div>' % "".join('<div><b%s>%s</b><span>%s</span></div>' % (' class="l"' if len(a) >= 8 else "", E(a), E(c)) for a, c in b[1]))
+                out.append('<div class="pp-stats">%s</div>' % "".join('<div><b%s>%s</b><span>%s</span></div>' % ("", E(a), E(c)) for a, c in b[1]))
             elif t == "callout":
                 out.append('<div class="pp-call"><h3>%s</h3><p>%s</p></div>' % (E(b[1]), E(b[2])))
             elif t == "quote":
@@ -561,7 +561,7 @@ def render_paper(slug, paper, link=lambda s: s):
                 out.append('<div class="pp-pair">%s</div>' % "".join('<div><h3>%s</h3><p>%s</p></div>' % (E(a), E(c)) for a, c in (b[1], b[2])))
             elif t == "table":
                 head = "".join("<th>%s</th>" % E(h) for h in b[1])
-                rows = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % E(c) for c in row) for row in b[2])
+                rows = "".join("<tr>%s</tr>" % "".join('<td data-l="%s">%s</td>' % (E(h), E(c)) for h, c in zip(b[1], row)) for row in b[2])
                 out.append('<div class="pp-tablewrap"><table class="pp-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (head, rows))
             elif t == "lines":
                 out.append(lines_svg(b[1], b[2], b[3]))
@@ -594,10 +594,9 @@ PAPER_CSS = """
 .pp-steps h3{font-size:17px;margin:0 0 6px}
 .pp-steps p{margin:0;font-size:15.5px;color:#2b2b2b}
 .pp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0 24px;border-top:2px solid var(--c);margin:4px 0 20px}
-.pp-stats div{padding:14px 0;border-bottom:1px solid var(--line)}
+.pp-stats div{padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
 .pp-stats b{display:block;font-stretch:125%;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .pp-stats span{display:block;color:var(--g);font-size:14.5px;margin-top:8px}
-.pp-stats b.l{font-size:clamp(24px,2.6vw,32px)}
 .pp-call{background:var(--c);color:var(--w);padding:22px 24px;margin:8px 0 18px}
 .pp-call h3{color:var(--r);font-size:16px;margin:0 0 8px}
 .pp-call p{margin:0;max-width:none}
@@ -629,6 +628,10 @@ PAPER_CSS = """
 .pp-table th{text-align:left;font-weight:700;border-bottom:2px solid var(--c);padding:8px 12px 8px 0;vertical-align:bottom}
 .pp-table td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
 .pp-table td:first-child{font-weight:600}
+@media (max-width:640px){.pp-table{min-width:0}.pp-table thead{display:none}.pp-table,.pp-table tbody,.pp-table tr,.pp-table td{display:block;width:100%}
+.pp-table tr{border-top:2px solid var(--c);padding:6px 0 10px}.pp-table td{border:0;padding:4px 0}
+.pp-table td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.06em}
+.pp-table td:first-child{font-size:16px}}
 .pp-lines{margin:8px 0 18px;padding:20px;border:1px solid var(--line)}
 .pp-lines figcaption{margin:0 0 8px}
 .pp-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--g);margin-bottom:6px}
@@ -826,7 +829,13 @@ function fit(){document.querySelectorAll('.big,.figs b').forEach(el=>{
   if(!el.offsetWidth)return;el.style.fontSize='';
   let fs=parseFloat(getComputedStyle(el).fontSize),n=0;
   while(el.scrollWidth>el.clientWidth+1&&fs>18&&n++<60){fs-=2;el.style.fontSize=fs+'px'}
-})}
+});
+document.querySelectorAll('.pp-stats').forEach(row=>{
+  const bs=[...row.querySelectorAll('b')];if(!bs.length||!row.offsetWidth)return;
+  bs.forEach(b=>b.style.fontSize='');let fs=parseFloat(getComputedStyle(bs[0]).fontSize),n=0;
+  while(bs.some(b=>b.scrollWidth>b.parentNode.clientWidth+1)&&fs>16&&n++<60){fs-=1;bs.forEach(b=>b.style.fontSize=fs+'px')}
+});
+}
 fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 let ft;window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,100)});
 window.addEventListener('hashchange',()=>setTimeout(fit,0));
