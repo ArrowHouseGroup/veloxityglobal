@@ -165,6 +165,13 @@ export default {
       }
     }
 
+    // Health check for the dashboard setup. Says only whether things are configured.
+    if (url.pathname === "/api/status") {
+      let db = false;
+      try { if (env.DB) { await env.DB.prepare("SELECT 1").first(); db = true; } } catch (err) {}
+      return json({ ok: true, dashboard_password_set: Boolean(env.ADMIN_PASSWORD && String(env.ADMIN_PASSWORD).trim()), database_connected: db }, 200);
+    }
+
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {
       try {
         return await handleAdmin(request, env, url, ensureSchema);
