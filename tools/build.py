@@ -875,7 +875,7 @@ def resolve(s, mode):
 def jsonld(p):
     if p.get("article"):
         r = p["article"]
-        d = {"@context": "https://schema.org", "@type": "Report", "headline": r["title"], "description": r["desc"],
+        d = {"@context": "https://schema.org", "@type": "Report", "headline": r["title"], "description": r["desc"], "image": BASE + "/og/" + r["slug"] + ".png",
              "about": r["cat"], "url": BASE + "/" + r["slug"],
              "publisher": {"@type": "Organization", "name": "Veloxity Global", "url": BASE},
              "isAccessibleForFree": False, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".gated"}}
@@ -902,12 +902,26 @@ def head(title, desc, extra=""):
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s">%s%s<style>%s%s</style></head>') % (E(title), E(desc), extra, FONTS, CSS, PAPER_CSS)
 
+OG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "og")
+
 def build_static(out):
+    if os.path.isdir(OG_DIR):
+        os.makedirs(os.path.join(out, "og"), exist_ok=True)
+        for f in os.listdir(OG_DIR):
+            if f.endswith(".png"): shutil.copy(os.path.join(OG_DIR, f), os.path.join(out, "og", f))
+
     for p in PAGES:
         url = BASE + "/" + p["slug"]
+        art = p.get("article")
+        share_title = (art["title"][0].upper() + art["title"][1:] + " | Veloxity Global") if art else p["title"]
+        img_name = art["slug"] if art and os.path.exists(os.path.join(OG_DIR, art["slug"] + ".png")) else "default"
+        img = BASE + "/og/" + img_name + ".png"
+        img_alt = (art["title"][0].upper() + art["title"][1:] + ", a Veloxity Global white paper") if art else "Veloxity Global, sports business consulting"
         extra = ('<link rel="canonical" href="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
-                 '<meta property="og:url" content="%s"><meta property="og:type" content="%s"><meta property="og:site_name" content="Veloxity Global"><meta name="twitter:card" content="summary_large_image">%s') % (
-                 url, E(p["title"]), E(p["desc"]), url, "article" if p.get("article") else "website", jsonld(p))
+                 '<meta property="og:url" content="%s"><meta property="og:type" content="%s"><meta property="og:site_name" content="Veloxity Global">'
+                 '<meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%s">'
+                 '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">%s') % (
+                 url, E(share_title), E(p["desc"]), url, "article" if art else "website", img, E(img_alt), E(share_title), E(p["desc"]), img, jsonld(p))
         doc = head(p["title"], p["desc"], extra + ICONS) + "<body>" + nav(p["nav"]) + "<main>" + p["body"] + "</main>" + footer() + JS + "</body></html>"
         doc = resolve(doc, "static")
         # page.html is served at /page with no trailing slash (Cloudflare and Netlify both do this)
