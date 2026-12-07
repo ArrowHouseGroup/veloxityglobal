@@ -132,6 +132,7 @@ p{margin:0 0 9pt}
 .pp-stats div{padding:8pt 0;border-bottom:1px solid var(--line)}
 .pp-stats b{display:block;font-family:"Archivo Black",Inter,sans-serif;font-weight:400;font-size:24pt;line-height:1;white-space:nowrap}
 .pp-stats span{display:block;color:var(--g);font-size:9pt;margin-top:5pt}
+.pp-stats b.l{font-size:16pt}
 .pp-call{background:#000;color:#fff;padding:12pt 14pt;margin:4pt 0 12pt;break-inside:avoid}
 .pp-call h3{color:var(--r);font-size:10pt;margin:0 0 4pt}
 .pp-call p{margin:0}
@@ -176,7 +177,7 @@ p{margin:0 0 9pt}
 .pp-chart .lb{font:13px Inter,Arial,sans-serif;fill:#000}
 """
 
-NEW_PAGE = {"dodgers", "angel-city", "action", "leaders", "trust", "conclusion", "swift", "sponsorship", "roi", "sephora", "forward", "stories", "campus", "huddle", "actions", "global", "spend", "startups", "vc", "collectives", "steps"}
+NEW_PAGE = {"dodgers", "angel-city", "action", "leaders", "trust", "conclusion", "swift", "sponsorship", "roi", "sephora", "forward", "stories", "campus", "huddle", "actions", "global", "spend", "startups", "vc", "collectives", "steps", "impact", "licensing", "recommendations", "spending", "charity", "nascar", "takeaways", "greenfield", "outlook", "evolution", "asset-class"}
 
 def paper_body_html(r, paper):
     import re

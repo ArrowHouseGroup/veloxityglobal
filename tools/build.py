@@ -77,8 +77,9 @@ R = [
         "It closes with practical strategies for NIL directors: entrepreneurial education, mentorship, and access to funding and legal support."],
   covers=["How entrepreneur services are shaping NIL programming", "NIL success stories", "Real-world program examples", "Strategies for NIL directors"]),
  dict(slug="bills-mafia-and-fan-engagement", cat="Fans and culture", svc="svc-fans",
-  title="What Bills Mafia can teach us about fan engagement strategies",
+  title="What Bills Mafia can teach us about fan engagement strategies: a case study on fan loyalty",
   short="Bills Mafia and fan engagement", fig="$100K+", figl="a year spent by Bills fans on tables to break (Veloxity estimate)",
+  credit="Published January 19, 2025.",
   desc="Case study on fan loyalty: the traditions, charity and community of Bills Mafia, and five takeaways for teams and leagues.",
   body=["Bills Mafia is one of the most recognizable fan bases in the NFL. This case study looks at its traditions, its charitable work and its community-first culture, and how that loyalty has turned into revenue.",
         "It compares Buffalo's fans with NASCAR fans of the late 1990s and early 2000s, looks at how fan behavior is changing, and ends with five takeaways for building emotional connection and long-term engagement. Written for teams, leagues and fan engagement professionals."],
@@ -120,6 +121,7 @@ R = [
  dict(slug="college-nil-a-dumpster-fire", cat="NIL", svc="svc-nil",
   title="College NIL: a dumpster fire",
   short="College NIL: a dumpster fire", fig="8–15%", figl="athletes' typical share of group-licensed product revenue",
+  credit="Published January 2025.",
   desc="2025 white paper on how NIL widened the gap between Power 4 and mid-major programs, and who really earns from group licensing.",
   body=["NIL has widened the gap between Power 4 programs and everyone else. P4 schools can put together multimillion-dollar packages through boosters and collectives; mid-majors lack the money, alumni networks and brand to compete, and lose players to the transfer portal as soon as they break out. The report expects the gap to keep growing toward 2030.",
         "Group licensing doesn't fix it. On a jersey, the supplier, licensing agency, university and retailer take most of the revenue, and agent fees cut the athlete's share further. The paper ends with recommendations on regulation, athlete empowerment and new revenue models."],
@@ -128,6 +130,7 @@ R = [
  dict(slug="white-paper-womens-sports-in-2025", cat="Women's sports", svc="svc-womens",
   title="The rocket ship that is women's sports: strategic outlook for 2025",
   short="Women's sports in 2025", fig="$3.5–4.2B", figl="in new revenue by 2030",
+  credit="Published December 2024.",
   desc="Strategic outlook for women's sports: $3.5B to $4.2B in greenfield revenue by 2030 across merchandise, digital, experiences and ecommerce.",
   body=["Women's sports is becoming a high-growth investment sector. Rising viewership and revenue streams that are still mostly untapped put $3.5 to $4.2 billion of new revenue on the table by 2030.",
         "The report maps four opportunities: merchandising, digital content, experiential marketing and team ecommerce."],
@@ -541,7 +544,7 @@ def render_paper(slug, paper, link=lambda s: s):
             elif t == "steps":
                 out.append('<div class="pp-steps">%s</div>' % "".join('<div><h3>%s</h3><p>%s</p></div>' % (E(a), E(c)) for a, c in b[1]))
             elif t == "stats":
-                out.append('<div class="pp-stats">%s</div>' % "".join('<div><b>%s</b><span>%s</span></div>' % (E(a), E(c)) for a, c in b[1]))
+                out.append('<div class="pp-stats">%s</div>' % "".join('<div><b%s>%s</b><span>%s</span></div>' % (' class="l"' if len(a) >= 8 else "", E(a), E(c)) for a, c in b[1]))
             elif t == "callout":
                 out.append('<div class="pp-call"><h3>%s</h3><p>%s</p></div>' % (E(b[1]), E(b[2])))
             elif t == "quote":
@@ -588,6 +591,7 @@ PAPER_CSS = """
 .pp-stats div{padding:14px 0;border-bottom:1px solid var(--line)}
 .pp-stats b{display:block;font-stretch:125%;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .pp-stats span{display:block;color:var(--g);font-size:14.5px;margin-top:8px}
+.pp-stats b.l{font-size:clamp(24px,2.6vw,32px)}
 .pp-call{background:var(--c);color:var(--w);padding:22px 24px;margin:8px 0 18px}
 .pp-call h3{color:var(--r);font-size:16px;margin:0 0 8px}
 .pp-call p{margin:0;max-width:none}
