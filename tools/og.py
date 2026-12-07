@@ -33,18 +33,18 @@ CSS = """*{margin:0;box-sizing:border-box}html,body{width:1200px;height:630px;ba
 h1{font-family:"Archivo Black";font-weight:400;line-height:1.04;letter-spacing:-.005em;margin-top:22px;max-width:930px}
 p{margin-top:22px;font:500 24px/1.4 Inter;color:#cfc9d3;max-width:820px}
 .f{margin-top:34px;padding-top:20px;border-top:1px solid #333;display:flex;justify-content:space-between;font:600 19px Inter;color:#8f8a93;letter-spacing:.02em}
-.f b{color:#fff;font-weight:600}"""
+.f b{color:#fff;font-weight:600}
+.f0{height:30px}"""
 
 def card(kicker, title, sub, foot_left, maxfs=78):
     return ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>%s</style></head><body data-max='%s'><div class='c'>%s"
             "<div class='logo'>%s</div><div class='k'><i></i>%s</div><h1>%s</h1>%s"
-            "<div class='f'><span>%s</span><b>veloxityglobal.com</b></div></div></body></html>") % (
-        CSS, maxfs, COURT, LOGO, E(kicker), E(title), "<p>%s</p>" % E(sub) if sub else "", E(foot_left))
+            "%s</div></body></html>") % (
+        CSS, maxfs, COURT, LOGO, E(kicker), E(title), "<p>%s</p>" % E(sub) if sub else "",
+        "<div class='f'><span>%s</span><b>veloxityglobal.com</b></div>" % E(foot_left) if foot_left else "<div class='f0'></div>")
 
 def jobs():
-    yield "default", card("Sports business consulting", "Strategy, research and revenue for the business of sport",
-                          "For athletic directors, league commissioners, general managers and sports brands.",
-                          "NIL · Women's sports · Fan engagement · Licensing", 58)
+    yield "default", card("Sports business consulting", "Strategy, research and revenue for the business of sport", None, None, 72)
     for r in build.R:
         p = papers.PAPERS.get(r["slug"], {})
         t = r["title"][0].upper() + r["title"][1:]
@@ -52,7 +52,7 @@ def jobs():
                               "Complimentary research from Veloxity Global")
 
 FIT = """() => {const h=document.querySelector('h1');let fs=document.body.dataset.max?+document.body.dataset.max:78;h.style.fontSize=fs+'px';
- const room=()=>document.querySelector('.f').getBoundingClientRect().bottom<=566+1 && h.getBoundingClientRect().height<=fs*1.04*3+2;
+ const room=()=>(document.querySelector('.f')||document.querySelector('.f0')).getBoundingClientRect().bottom<=566+1 && h.getBoundingClientRect().height<=fs*1.04*3+2;
  while(!room()&&fs>34){fs-=2;h.style.fontSize=fs+'px'} return fs}"""
 
 async def main(only):
