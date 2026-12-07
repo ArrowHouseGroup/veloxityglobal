@@ -168,8 +168,10 @@ export default {
     // Health check for the dashboard setup. Says only whether things are configured.
     if (url.pathname === "/api/status" || url.pathname === "/dashboard-status") {
       let db = false;
-      try { if (env.DB) { await env.DB.prepare("SELECT 1").first(); db = true; } } catch (err) {}
-      return json({ ok: true, dashboard_password_set: Boolean(env.ADMIN_PASSWORD && String(env.ADMIN_PASSWORD).trim()), database_connected: db }, 200);
+      let counts = null;
+      try { if (env.DB) { await env.DB.prepare("SELECT 1").first(); db = true; await ensureSchema(env);
+        counts = await env.DB.prepare("SELECT (SELECT count(*) FROM submissions WHERE form='research-access') AS research_signups, (SELECT count(*) FROM submissions WHERE form<>'research-access') AS form_messages, (SELECT count(*) FROM downloads) AS downloads, (SELECT max(created_at) FROM submissions) AS last_submission_utc").first(); } } catch (err) { console.error("status failed", err); }
+      return json({ ok: true, dashboard_password_set: Boolean(env.ADMIN_PASSWORD && String(env.ADMIN_PASSWORD).trim()), database_connected: db, counts }, 200);
     }
 
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {
