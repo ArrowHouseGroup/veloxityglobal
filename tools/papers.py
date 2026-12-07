@@ -1061,7 +1061,7 @@ PAPERS["the-future-of-luxury-licensing-in-sports"] = dict(
     sections=[
         dict(id="summary", kicker="Abstract", h="Luxury is the fastest-moving corner of licensed apparel", blocks=[
             ("p", "The luxury licensing sector has emerged as a key growth driver in the broader licensed sports apparel market. This paper explores the current state of luxury licensing in sports apparel, examining its market size, growth trajectory and major players, and projects its potential to 2030. Drawing on industry data, it outlines the factors behind the rise of luxury partnerships in sport and highlights the brands and organizations leading the charge."),
-            ("stats", [("$10B+", "global luxury sports licensing segment, 2024 estimate"), ("$25B", "projected segment size by 2030"), ("150%", "projected growth of the segment")]),
+            ("stats", [("$10B+", "global luxury sports licensing segment, 2024 estimate"), ("$25B", "projected segment size by 2030"), ("16%", "projected annual growth (CAGR), 2024\u20132030"), ("150%", "projected growth of the segment")]),
         ]),
         dict(id="intro", kicker="Introduction", h="When sports culture met high fashion", blocks=[
             ("p", "Luxury brands have increasingly turned to sports apparel, recognizing the convergence of sports culture and high-end fashion. The licensed sports apparel market was historically dominated by mainstream brands targeting mass consumers; the entry of luxury labels has introduced a new dynamic that is reshaping the industry."),
@@ -1069,7 +1069,7 @@ PAPERS["the-future-of-luxury-licensing-in-sports"] = dict(
         ]),
         dict(id="overview", kicker="Market overview", h="$25 billion by 2030", blocks=[
             ("stats", [("$180B", "global sports apparel market, 2024"), ("5–6%", "luxury's share of the licensed apparel market"), ("$10B → $25B", "luxury sports licensing, 2024 to 2030")]),
-            ("p", "The global sports apparel market, valued at approximately $180 billion in 2024, is diversifying fast. Luxury licensing, a subset of this market, has expanded rapidly as premium brands capitalize on the growing influence of sports culture on fashion. Luxury sports licensing accounts for roughly 5–6% of the total licensed apparel market, worth around $10 billion globally, and is projected to reach $25 billion by 2030, an increase of over 150%."),
+            ("p", "The global sports apparel market, valued at approximately $180 billion in 2024, is diversifying fast. Luxury licensing, a subset of this market, has expanded rapidly as premium brands capitalize on the growing influence of sports culture on fashion. Luxury sports licensing accounts for roughly 5–6% of the total licensed apparel market, worth around $10 billion globally, and is projected to reach $25 billion by 2030, an increase of over 150%, or roughly 16% a year."),
             ("p", "Growth is driven by the affinity for athleisure, the rising crossover between sports fandom and luxury lifestyle, and distinctive collaborations between iconic luxury brands and sports organizations."),
         ]),
         dict(id="drivers", kicker="Key drivers of growth", h="What's driving luxury into sport", blocks=[

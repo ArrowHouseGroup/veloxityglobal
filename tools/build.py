@@ -119,7 +119,7 @@ R = [
   desc="Five-year outlook for luxury licensing in sports apparel: market growth to $25B by 2030 and where the opportunities are.",
   body=["Fashion houses partnering with sports organizations are reshaping premium sportswear. The report projects the luxury sports licensing market growing from about $10 billion in 2023 to $25 billion by 2030, twice the pace of sports apparel overall.",
         "Growth comes from luxury-sports collaborations, premium athleisure, Asia-Pacific expansion and fashion's bigger role in sports culture. The open lanes: women's sports and elite niches like equestrian, polo and Formula 1."],
-  stats=[("$10B → $25B", "market size, 2023 to 2030"), ("12% vs 6%", "luxury licensing vs. sports apparel growth")],
+  stats=[("$10B → $25B", "market size, 2024 to 2030"), ("16%", "projected annual growth, 2024–2030")],
   covers=["Market size and growth", "Growth drivers", "Opportunities in women's sports and elite niches"]),
  dict(slug="college-nil-a-dumpster-fire", cat="NIL", svc="svc-nil",
   title="College NIL: a dumpster fire",
