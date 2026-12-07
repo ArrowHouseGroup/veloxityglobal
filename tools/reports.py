@@ -155,6 +155,11 @@ p{margin:0 0 9pt}
 .pp-src{margin:0;padding-left:14pt;font-size:8.6pt;color:#333}
 .pp-src li{margin:0 0 3pt}
 .pp-end{break-before:page}
+.pp-sec[id$="-trust"] .pp-steps{grid-template-columns:1fr;margin-top:6pt}
+.pp-sec[id$="-trust"] .pp-steps div{display:grid;grid-template-columns:44pt 1fr;column-gap:12pt;padding:12pt 0;align-items:start}
+.pp-sec[id$="-trust"] .pp-steps h3{grid-column:2;font-size:12.5pt;margin:0 0 3pt}
+.pp-sec[id$="-trust"] .pp-steps p{grid-column:2;font-size:10.2pt}
+.pp-sec[id$="-trust"] .pp-steps div::before{content:attr(data-l);grid-column:1;grid-row:1/3;font-family:"Archivo Black",Inter,sans-serif;font-size:34pt;line-height:.9;color:var(--r)}
 .pp-tablewrap{margin:4pt 0 12pt;break-inside:avoid}
 .pp-table{width:100%;border-collapse:collapse;font-size:8.8pt}
 .pp-table th{text-align:left;font-weight:700;border-bottom:2px solid #000;padding:5pt 8pt 5pt 0;vertical-align:bottom}
@@ -169,10 +174,13 @@ p{margin:0 0 9pt}
 .pp-chart .lb{font:13px Inter,Arial,sans-serif;fill:#000}
 """
 
-NEW_PAGE = {"dodgers", "angel-city", "action", "leaders", "swift", "sponsorship", "roi", "sephora", "forward"}
+NEW_PAGE = {"dodgers", "angel-city", "action", "leaders", "trust", "conclusion", "swift", "sponsorship", "roi", "sephora", "forward"}
 
 def paper_body_html(r, paper):
+    import re
     html = B.render_paper(r["slug"], paper)
+    # TRUST steps: show each step's letter large in the margin
+    html = re.sub(r'<div><h3>([A-Z]) \u00b7 ', lambda m: '<div data-l="%s"><h3>%s \u00b7 ' % (m.group(1), m.group(1)), html)
     for sid in NEW_PAGE:
         html = html.replace('<section class="pp-sec" id="%s-%s">' % (r["slug"], sid), '<section class="pp-sec newpage" id="%s-%s">' % (r["slug"], sid))
     return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body>%s</body></html>' % (PRINT_CSS, html)
