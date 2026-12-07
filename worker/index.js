@@ -1,36 +1,69 @@
 // Veloxity Global site worker.
-// Serves the static site in ./site, and saves form submissions to the D1 database bound as DB.
+// Serves the static site in ./site, saves form submissions and report downloads to the
+// D1 database bound as DB, and runs the private dashboard at /admin.
 //
-// veloxityglobal.com  301 redirect to www.veloxityglobal.com
-// POST /api/submit   any site form (research sign-up, contact, research idea, research brief)
-// Everything else    static files from ./site
+// veloxityglobal.com    301 redirect to www.veloxityglobal.com
+// POST /api/submit      any site form (research sign-up, contact, research idea, research brief)
+// GET /reports/*.pdf    the white paper, with the download recorded
+// /admin                private dashboard (see admin.js)
+// Everything else       static files from ./site
 
-const SCHEMA = `CREATE TABLE IF NOT EXISTS submissions (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  created_at TEXT NOT NULL DEFAULT (datetime('now')),
-  form TEXT NOT NULL,
-  name TEXT,
-  email TEXT,
-  organization TEXT,
-  report TEXT,
-  details TEXT,
-  country TEXT
-)`;
+import { handleAdmin } from "./admin.js";
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    form TEXT NOT NULL,
+    name TEXT,
+    email TEXT,
+    organization TEXT,
+    report TEXT,
+    details TEXT,
+    country TEXT
+  )`,
+  `CREATE TABLE IF NOT EXISTS downloads (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    report TEXT NOT NULL,
+    submission_id INTEGER,
+    country TEXT
+  )`,
+  `CREATE INDEX IF NOT EXISTS downloads_submission ON downloads (submission_id)`,
+];
+// Added after launch; ALTER fails harmlessly once the column exists.
+const MIGRATIONS = [`ALTER TABLE submissions ADD COLUMN reader_token TEXT`];
 
 const FORMS = new Set(["research-access", "Work with us", "Research idea", "Bespoke research brief"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const READER_COOKIE = "vg_reader";
 
 let schemaReady = false;
+
+async function ensureSchema(env) {
+  if (schemaReady) return;
+  for (const sql of SCHEMA) await env.DB.prepare(sql).run();
+  for (const sql of MIGRATIONS) {
+    try { await env.DB.prepare(sql).run(); } catch { /* already applied */ }
+  }
+  await env.DB.prepare(`CREATE INDEX IF NOT EXISTS submissions_reader ON submissions (reader_token)`).run();
+  schemaReady = true;
+}
 
 function clip(v, n = 2000) {
   return typeof v === "string" ? v.trim().slice(0, n) : null;
 }
 
-function json(body, status = 200) {
+function json(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json", "cache-control": "no-store" },
+    headers: { "content-type": "application/json", "cache-control": "no-store", ...headers },
   });
+}
+
+function getCookie(request, name) {
+  const m = (request.headers.get("cookie") || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]+)"));
+  return m ? decodeURIComponent(m[1]) : null;
 }
 
 // Form fields use different capitalisation on different forms ("email" vs "Email").
@@ -71,13 +104,14 @@ async function handleSubmit(request, env) {
     if (!known.has(k) && v) details[k] = v;
   }
 
-  if (!schemaReady) {
-    await env.DB.prepare(SCHEMA).run();
-    schemaReady = true;
-  }
+  await ensureSchema(env);
+
+  // A research sign-up gets a random reader id in a cookie, so later downloads
+  // from the same browser are linked to this sign-up. No email goes in the cookie or URL.
+  const token = formName === "research-access" ? crypto.randomUUID() : null;
 
   await env.DB.prepare(
-    "INSERT INTO submissions (form, name, email, organization, report, details, country) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    "INSERT INTO submissions (form, name, email, organization, report, details, country, reader_token) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
   )
     .bind(
       formName,
@@ -86,15 +120,32 @@ async function handleSubmit(request, env) {
       clip(pick(fields, "organization", "Organization"), 200),
       clip(fields["report"], 200),
       Object.keys(details).length ? JSON.stringify(details) : null,
-      (request.cf && request.cf.country) || null
+      (request.cf && request.cf.country) || null,
+      token
     )
     .run();
 
-  return json({ ok: true });
+  const headers = token
+    ? { "set-cookie": `${READER_COOKIE}=${token}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` }
+    : {};
+  return json({ ok: true }, 200, headers);
+}
+
+async function recordDownload(request, env, slug) {
+  await ensureSchema(env);
+  const token = getCookie(request, READER_COOKIE);
+  let submissionId = null;
+  if (token && /^[0-9a-f-]{36}$/i.test(token)) {
+    const row = await env.DB.prepare("SELECT id FROM submissions WHERE reader_token = ? ORDER BY id DESC LIMIT 1").bind(token).first();
+    submissionId = row ? row.id : null;
+  }
+  await env.DB.prepare("INSERT INTO downloads (report, submission_id, country) VALUES (?, ?, ?)")
+    .bind(slug, submissionId, (request.cf && request.cf.country) || null)
+    .run();
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     // The site lives at www. Send the bare domain there, keeping the path.
@@ -114,6 +165,25 @@ export default {
       }
     }
 
-    return env.ASSETS.fetch(request);
+    if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {
+      try {
+        return await handleAdmin(request, env, url, ensureSchema);
+      } catch (err) {
+        console.error("admin failed", err);
+        return new Response("Something went wrong loading the dashboard.", { status: 500, headers: { "cache-control": "no-store" } });
+      }
+    }
+
+    const response = await env.ASSETS.fetch(request);
+
+    // Count a white paper download once per open: PDF viewers often fetch the
+    // file in pieces, so only the request for the start of the file counts.
+    const pdf = url.pathname.match(/^\/reports\/([a-z0-9-]+)\.pdf$/);
+    const range = request.headers.get("range");
+    if (pdf && request.method === "GET" && response.ok && env.DB && (!range || /^bytes=0-/.test(range))) {
+      ctx.waitUntil(recordDownload(request, env, pdf[1]).catch((err) => console.error("download log failed", err)));
+    }
+
+    return response;
   },
 };
