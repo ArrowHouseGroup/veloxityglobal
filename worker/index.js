@@ -1,6 +1,7 @@
 // Veloxity Global site worker.
 // Serves the static site in ./site, and saves form submissions to the D1 database bound as DB.
 //
+// veloxityglobal.com  301 redirect to www.veloxityglobal.com
 // POST /api/submit   any site form (research sign-up, contact, research idea, research brief)
 // Everything else    static files from ./site
 
@@ -95,6 +96,13 @@ async function handleSubmit(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // The site lives at www. Send the bare domain there, keeping the path.
+    if (url.hostname === "veloxityglobal.com") {
+      url.hostname = "www.veloxityglobal.com";
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
 
     if (url.pathname === "/api/submit") {
       if (request.method !== "POST") return json({ ok: false, error: "use POST" }, 405);
