@@ -49,10 +49,10 @@ SERVICES = [
 
 R = [
  dict(slug="ice-raids-and-la-sports", cat="Fans and culture", svc="svc-fans",
-  title="Crisis, culture and credibility: what the Dodgers and Angel City FC reveal about modern fans",
-  short="LA Dodgers crisis", fig="5 months", figl="reviewing two LA clubs' public responses",
-  credit="Developed with Amy Durrence and Jenna Gerry of Broad Consultants. Community perspective by Vladimir De Jesus Santos.",
-  desc="Case study comparing how the LA Dodgers and Angel City FC responded to the 2025 ICE operations in Los Angeles, and what it means for values-driven fans.",
+  title="Crisis, culture and credibility: what the Dodgers' silence and Angel City FC's action teach us about modern fans",
+  short="LA Dodgers crisis", fig="0.13%", figl="of Dodgers revenue went to the community relief fund",
+  credit="By Kayte Malik of Veloxity Global with Amy Durrence and Jenna Gerry of Broad Consultants. Community perspective by Vladimir De Jesus Santos. Published December 18, 2025.",
+  desc="A sports ethics case study: how the LA Dodgers and Angel City FC responded to the June 2025 ICE operations in Los Angeles, and what values-driven fans now expect from teams.",
   body=["Over five months, Veloxity Global and Broad Consultants studied how the Los Angeles Dodgers and Angel City FC responded publicly to the 2025 immigration enforcement operations in Los Angeles.",
         "The finding: fans now behave like stakeholders. They expect clubs to act on stated values, and they judge the response in real time through social media, supporter groups and local press. A community perspective in the report argues the Dodgers' donation arrived too late and without enough transparency to rebuild trust, and that an earlier statement and support for legal services would have landed better.",
         "The case is built to be used: as an ethics and leadership assessment, a scenario-based discussion for front offices, and an organizational readiness review."],
@@ -340,6 +340,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .opt+.opt{border-top:1px solid var(--line)}
 @media(max-width:700px){.steps li{border-right:0;border-bottom:1px solid var(--line)}}
 .gated{position:relative}
+body:not(.open) .gated.long{max-height:330px}
 body:not(.open) .gated{max-height:130px;overflow:hidden;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);user-select:none}
 .gate{margin-top:8px;padding:26px;border:2px solid var(--c);background:var(--s);max-width:none}
 body.open .gate,body.open .lock-only,body:not(.open) .open-only{display:none}
@@ -487,6 +488,109 @@ def gate_form(r):
             '<p class="mut" style="font-size:13px;margin:0">We\'ll send new research now and then. Unsubscribe anytime.</p></form>') % (
             E(r["slug"]), *([E(r["slug"])] * 8))
 
+from papers import PAPERS
+
+def scale_svg(items, size=320):
+    """Squares whose areas are true to the dollar values, nested in one corner."""
+    import math
+    top = max(v for _, v, _ in items)
+    fills = ["#e3dde6", "#a38fae", "#000", "#000"]
+    out = []
+    for (label, v, note), f in zip(items, fills):
+        side = max(size * math.sqrt(v / top), 0.6)
+        out.append('<rect x="0" y="%.2f" width="%.2f" height="%.2f" fill="%s"/>' % (size - side, side, side, f))
+    return ('<svg viewBox="0 0 %d %d" class="pp-svg" role="img" aria-label="Squares drawn to scale: %s">%s</svg>'
+            % (size, size, E("; ".join("%s %s" % (l, n) for l, _, n in items)), "".join(out)))
+
+def render_paper(slug, paper, link=lambda s: s):
+    """HTML for every section of a full white paper (shared by the web page and the PDF)."""
+    out = []
+    for sec in paper["sections"]:
+        sid = "%s-%s" % (slug, sec["id"])
+        out.append('<section class="pp-sec" id="%s"><span class="pp-k">%s</span><h2 class="pp-h">%s</h2>' % (sid, E(sec["kicker"]), E(sec["h"])))
+        for b in sec["blocks"]:
+            t = b[0]
+            if t == "p":
+                out.append("<p>%s</p>" % E(b[1]))
+            elif t == "h3":
+                out.append('<h3 class="pp-h3">%s</h3>' % E(b[1]))
+            elif t == "list":
+                out.append('<ul class="pp-list">%s</ul>' % "".join("<li>%s</li>" % E(x) for x in b[1]))
+            elif t == "steps":
+                out.append('<div class="pp-steps">%s</div>' % "".join('<div><h3>%s</h3><p>%s</p></div>' % (E(a), E(c)) for a, c in b[1]))
+            elif t == "stats":
+                out.append('<div class="pp-stats">%s</div>' % "".join('<div><b>%s</b><span>%s</span></div>' % (E(a), E(c)) for a, c in b[1]))
+            elif t == "callout":
+                out.append('<div class="pp-call"><h3>%s</h3><p>%s</p></div>' % (E(b[1]), E(b[2])))
+            elif t == "quote":
+                out.append('<blockquote class="pp-quote"><p>“%s”</p><cite>%s</cite></blockquote>' % (E(b[1]), E(b[2])))
+            elif t == "question":
+                out.append('<div class="pp-q"><span>Open question for the reader</span><p>%s</p></div>' % E(b[1]))
+            elif t == "pair":
+                out.append('<div class="pp-pair">%s</div>' % "".join('<div><h3>%s</h3><p>%s</p></div>' % (E(a), E(c)) for a, c in (b[1], b[2])))
+            elif t == "scale":
+                rows = "".join('<li><i class="sw%d"></i><b>%s</b> %s</li>' % (n, E(l), E(note)) for n, (l, _, note) in enumerate(b[1]))
+                out.append('<figure class="pp-scale"><figcaption><b>Putting the action into perspective.</b> Each square\'s area is drawn to true scale.</figcaption>'
+                           '<div class="pp-scale-in">%s<ul>%s</ul></div>'
+                           '<p class="pp-note">The $1M fund is the small black square in the bottom corner. A $1,000 grant is too small to see at this scale.</p></figure>' % (scale_svg(b[1]), rows))
+        out.append("</section>")
+    src = "".join("<li>%s</li>" % E(x) for x in paper["sources"])
+    con = "".join('<div><h3>%s</h3><p>%s</p></div>' % (E(n), E(d)) for n, d in paper["contributors"])
+    out.append('<section class="pp-sec pp-end" id="%s-contributors"><span class="pp-k">Contributors</span><div class="pp-steps">%s</div>'
+               '<h3 class="pp-h3">Sources</h3><ol class="pp-src">%s</ol><p class="pp-note">Published %s by Veloxity Global.</p></section>' % (slug, con, src, E(paper["published"])))
+    return "".join(out)
+
+PAPER_CSS = """
+.pp-sec{padding:28px 0;border-top:1px solid var(--line)}
+.pp-sec:first-child{border-top:0;padding-top:0}
+.pp-k{display:block;color:var(--ra);font-weight:600;font-size:15px;margin-bottom:6px}
+.pp-h{font-stretch:125%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.pp-h3{font-stretch:112%;font-size:19px;margin:24px 0 10px}
+.pp-list{margin:0 0 16px;padding-left:20px}
+.pp-list li{margin:0 0 8px}
+.pp-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 28px;border-top:2px solid var(--c);margin:0 0 18px}
+.pp-steps div{padding:14px 0;border-bottom:1px solid var(--line)}
+.pp-steps h3{font-size:17px;margin:0 0 6px}
+.pp-steps p{margin:0;font-size:15.5px;color:#2b2b2b}
+.pp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0 24px;border-top:2px solid var(--c);margin:4px 0 20px}
+.pp-stats div{padding:14px 0;border-bottom:1px solid var(--line)}
+.pp-stats b{display:block;font-stretch:125%;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.pp-stats span{display:block;color:var(--g);font-size:14.5px;margin-top:8px}
+.pp-call{background:var(--c);color:var(--w);padding:22px 24px;margin:8px 0 18px}
+.pp-call h3{color:var(--r);font-size:16px;margin:0 0 8px}
+.pp-call p{margin:0;max-width:none}
+.pp-quote{margin:18px 0;padding:6px 0 6px 22px;border-left:4px solid var(--r)}
+.pp-quote p{font-stretch:112%;font-size:19px;line-height:1.45;font-weight:500;margin:0 0 8px}
+.pp-quote cite{font-style:normal;color:var(--g);font-size:14.5px}
+.pp-q{background:var(--s);padding:18px 22px;margin:8px 0 18px}
+.pp-q span{display:block;font-weight:700;font-size:14px;color:var(--ra);margin-bottom:4px}
+.pp-q p{margin:0;font-weight:600;font-size:17px}
+.pp-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:0 28px;border-top:2px solid var(--c);margin:0 0 18px}
+.pp-pair div{padding:14px 0}
+.pp-pair h3{font-size:17px;margin:0 0 6px}
+.pp-pair p{margin:0;font-size:15.5px}
+.pp-scale{margin:10px 0 18px;padding:20px;border:1px solid var(--line)}
+.pp-scale figcaption{margin:0 0 14px}
+.pp-scale-in{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:end}
+.pp-svg{width:100%;height:auto;display:block}
+.pp-scale ul{list-style:none;margin:0;padding:0}
+.pp-scale li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+.pp-scale li b{font-weight:600}
+.pp-scale i{width:14px;height:14px;flex:none;display:inline-block;transform:translateY(2px)}
+.pp-scale .sw0{background:#e3dde6}.pp-scale .sw1{background:#a38fae}.pp-scale .sw2{background:#000}.pp-scale .sw3{background:#000;border-radius:50%;width:6px;height:6px;margin:0 4px}
+.pp-note{color:var(--g);font-size:14px;margin:12px 0 0}
+.pp-src{margin:0;padding-left:20px;font-size:14px;color:#3a3a3a}
+.pp-src li{margin:0 0 6px}
+@media(max-width:600px){.pp-scale-in{grid-template-columns:minmax(0,1fr)}}
+.toc{list-style:none;margin:0;padding:0;border-top:2px solid var(--c)}
+.toc a{display:block;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
+.toc a:hover{text-decoration:underline}
+@media(min-width:761px){.sticky{position:sticky;top:90px}}
+.two.paper{grid-template-columns:minmax(0,1fr) minmax(15em,320px)}
+.two.paper .pp-sec p,.two.paper .pp-list{max-width:72ch}
+@media(max-width:760px){.two.paper{grid-template-columns:minmax(0,1fr)}}
+"""
+
 def page_article(i, r):
     first, rest = r["body"][0], r["body"][1:]
     paras = "".join("<p>%s</p>" % E(p) for p in rest)
@@ -501,16 +605,25 @@ def page_article(i, r):
     body = ('<section class="band dark"><div class="wrap ahero"><div><a class="kicker" href="%s">%s · Veloxity Global research</a>'
             '<h1 class="x" style="font-size:clamp(30px,4.4vw,54px)">%s</h1><p class="lede" style="margin-top:18px">Complimentary white paper</p></div>'
             '<div><div class="big">%s</div><p>%s</p></div></div></section>') % (L("all-research"), E(r["cat"]), E(r["title"]), E(r["fig"]), E(r["figl"]))
-    body += ('<section class="band"><div class="wrap two"><div><h2 class="x">The report</h2><p class="lead1">%s</p>'
-             '<div class="gated">%s%s%s</div>%s</div>'
-             '<div><h2 class="x" style="font-size:24px">%s</h2><ol class="covers">%s</ol>'
-             '<div class="side" style="margin-top:32px">'
-             '<div class="lock-only"><p><b>Download the white paper (PDF).</b> Register above and the download appears here.</p></div>'
-             '<div class="open-only"><p><b>Your white paper is ready.</b> Download the PDF, or have us walk your team through what it means for you.</p>'
-             '<div class="row"><a class="btn go" href="%s" target="_blank" rel="noopener">Download the white paper</a><a class="btn" href="%s">Talk to us</a></div></div>'
-             '<p class="mut" style="margin-top:18px">Related service: <a href="%s">%s</a></p>'
-             '<p class="mut">Need this answered for your organization? <a href="{{L:strategic-research}}">Commission bespoke research</a></p></div></div></div></section>') % (
-             E(first), paras, stats, credit, gate_form(r), E(r.get("covers_h", "What's in the white paper")), covers, pdf, L("contact"), L("information#" + svc[0]), E(svc[1]))
+    paper = PAPERS.get(r["slug"])
+    if paper:
+        # Full white paper: the opening shows above the sign-up form, everything else unlocks with it.
+        toc = "".join('<li><a href="#%s-%s">%s</a></li>' % (r["slug"], sec["id"], E(sec["h"])) for sec in paper["sections"])
+        left = ('<div><div class="gated long">%s</div>%s</div>') % (render_paper(r["slug"], paper), gate_form(r))
+        right_head = '<div class="sticky"><h2 class="x" style="font-size:24px">In this white paper</h2><ul class="toc">%s</ul>' % toc
+        right_tail = '</div>'
+    else:
+        left = ('<div><h2 class="x">The report</h2><p class="lead1">%s</p><div class="gated">%s%s%s</div>%s</div>') % (E(first), paras, stats, credit, gate_form(r))
+        right_head = '<div><h2 class="x" style="font-size:24px">%s</h2><ol class="covers">%s</ol>' % (E(r.get("covers_h", "What's in the white paper")), covers)
+        right_tail = ''
+    side = ('<div class="side" style="margin-top:32px">'
+            '<div class="lock-only"><p><b>Download the white paper (PDF).</b> Register and the download appears here.</p></div>'
+            '<div class="open-only"><p><b>Your white paper is ready.</b> Download the PDF, or have us walk your team through what it means for you.</p>'
+            '<div class="row"><a class="btn go" href="%s" target="_blank" rel="noopener">Download the white paper</a><a class="btn" href="%s">Talk to us</a></div></div>'
+            '<p class="mut" style="margin-top:18px">Related service: <a href="%s">%s</a></p>'
+            '<p class="mut">Need this answered for your organization? <a href="{{L:strategic-research}}">Commission bespoke research</a></p></div>') % (
+            pdf, L("contact"), L("information#" + svc[0]), E(svc[1]))
+    body += '<section class="band"><div class="wrap two%s">' % (" paper" if paper else "") + left + right_head + side + right_tail + '</div></div></section>'
     body += ('<section class="band stone" style="padding-block:8px"><div class="wrap pager">'
              '<a href="%s" style="background:var(--s)"><small>Previous</small>%s</a><a href="%s" style="background:var(--s)"><small>Next</small>%s</a></div></section>') % (
              L(prev_r["slug"]), E(prev_r["short"]), L(next_r["slug"]), E(next_r["short"]))
@@ -723,7 +836,7 @@ def icons_inline():
 
 def head(title, desc, extra=""):
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>%s</title><meta name="description" content="%s">%s%s<style>%s</style></head>') % (E(title), E(desc), extra, FONTS, CSS)
+            '<title>%s</title><meta name="description" content="%s">%s%s<style>%s%s</style></head>') % (E(title), E(desc), extra, FONTS, CSS, PAPER_CSS)
 
 def build_static(out):
     for p in PAGES:

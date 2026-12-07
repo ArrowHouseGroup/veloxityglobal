@@ -104,6 +104,102 @@ def report_html(i, r):
                      E(r.get("covers_h", "What the full report covers")), covers,
                      E(r["short"]), E(svc[1]), svc_li, more_li)
 
+# ---------------------------------------------------------------- full white papers
+from papers import PAPERS
+
+PRINT_CSS = """
+@page{size:Letter}
+:root{--c:#000;--w:#fff;--s:#ebeaeb;--r:#a38fae;--ra:#5c5751;--g:#5c5751;--line:rgba(0,0,0,.16)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:10.4pt/1.55 Inter,Arial,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+p{margin:0 0 9pt}
+.pp-sec{padding:0 0 14pt}
+.pp-sec+.pp-sec{border-top:1px solid var(--line);padding-top:16pt}
+.pp-sec.newpage{break-before:page;border-top:0;padding-top:0}
+.pp-k{display:block;color:var(--ra);font-weight:600;font-size:9.5pt;margin-bottom:4pt;break-after:avoid}
+.pp-h{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;font-size:21pt;line-height:1.08;margin:0 0 12pt;break-after:avoid}
+.pp-h3{font-weight:700;font-size:12pt;margin:14pt 0 6pt;break-after:avoid}
+.pp-list{margin:0 0 10pt;padding-left:14pt}
+.pp-list li{margin:0 0 5pt}
+.pp-steps{display:grid;grid-template-columns:1fr 1fr;gap:0 18pt;border-top:2px solid #000;margin:0 0 12pt}
+.pp-steps div{padding:8pt 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.pp-steps h3{font-size:10.5pt;margin:0 0 3pt}
+.pp-steps p{margin:0;font-size:9.6pt;color:#2b2b2b}
+.pp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(1.4in,1fr));gap:0 16pt;border-top:2px solid #000;margin:2pt 0 12pt;break-inside:avoid}
+.pp-stats div{padding:8pt 0;border-bottom:1px solid var(--line)}
+.pp-stats b{display:block;font-family:"Archivo Black",Inter,sans-serif;font-weight:400;font-size:24pt;line-height:1;white-space:nowrap}
+.pp-stats span{display:block;color:var(--g);font-size:9pt;margin-top:5pt}
+.pp-call{background:#000;color:#fff;padding:12pt 14pt;margin:4pt 0 12pt;break-inside:avoid}
+.pp-call h3{color:var(--r);font-size:10pt;margin:0 0 4pt}
+.pp-call p{margin:0}
+.pp-quote{margin:10pt 0;padding:2pt 0 2pt 14pt;border-left:4px solid var(--r);break-inside:avoid}
+.pp-quote p{font-size:12pt;line-height:1.45;font-weight:500;margin:0 0 5pt}
+.pp-quote cite{font-style:normal;color:var(--g);font-size:9pt}
+.pp-q{background:var(--s);padding:10pt 14pt;margin:4pt 0 12pt;break-inside:avoid}
+.pp-q span{display:block;font-weight:700;font-size:9pt;color:var(--ra);margin-bottom:2pt}
+.pp-q p{margin:0;font-weight:600;font-size:11pt}
+.pp-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 18pt;border-top:2px solid #000;margin:0 0 12pt;break-inside:avoid}
+.pp-pair div{padding:8pt 0}
+.pp-pair h3{font-size:10.5pt;margin:0 0 3pt}
+.pp-pair p{margin:0;font-size:9.6pt}
+.pp-scale{margin:6pt 0 12pt;padding:12pt;border:1px solid var(--line);break-inside:avoid}
+.pp-scale figcaption{margin:0 0 8pt}
+.pp-scale-in{display:grid;grid-template-columns:2.6in 1fr;gap:16pt;align-items:end}
+.pp-svg{width:100%;height:auto;display:block}
+.pp-scale ul{list-style:none;margin:0;padding:0}
+.pp-scale li{display:flex;gap:7pt;align-items:baseline;padding:5pt 0;border-bottom:1px solid var(--line);font-size:9.6pt;flex-wrap:wrap}
+.pp-scale i{width:10pt;height:10pt;flex:none;display:inline-block;transform:translateY(1pt)}
+.pp-scale .sw0{background:#e3dde6}.pp-scale .sw1{background:#a38fae}.pp-scale .sw2{background:#000}.pp-scale .sw3{background:#000;border-radius:50%;width:4pt;height:4pt;margin:0 3pt}
+.pp-note{color:var(--g);font-size:8.6pt;margin:8pt 0 0}
+.pp-src{margin:0;padding-left:14pt;font-size:8.6pt;color:#333}
+.pp-src li{margin:0 0 3pt}
+.pp-end{break-before:page}
+"""
+
+NEW_PAGE = {"dodgers", "angel-city", "action", "leaders"}
+
+def paper_body_html(r, paper):
+    html = B.render_paper(r["slug"], paper)
+    for sid in NEW_PAGE:
+        html = html.replace('<section class="pp-sec" id="%s-%s">' % (r["slug"], sid), '<section class="pp-sec newpage" id="%s-%s">' % (r["slug"], sid))
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body>%s</body></html>' % (PRINT_CSS, html)
+
+def cover_and_back(r, paper):
+    """Cover and back page reuse the brief's design; returns (cover html, back html)."""
+    full = report_html(B.R.index(r), r)
+    head, rest = full.split("<section class=\"pg blk\">", 1)
+    cover, rest = rest.split("</section>", 1)
+    back = rest.split("<section class=\"pg stn\">", 1)[1].split("</section>", 1)[0]
+    cover = cover.replace('<div class="cat">%s</div>' % E(r["cat"]), '<div class="cat">%s \u00b7 %s</div>' % (E(paper["subtitle"]), E(r["cat"])))
+    cover = cover.replace("White paper · Research series", "White paper · Published %s" % E(paper["published"]))
+    back = back.replace('<div class="run" style="border-color:#000"><span>Veloxity Global · %s</span><span>03</span></div>' % E(r["short"]), "")
+    return (head + '<section class="pg blk">' + cover + "</section></body></html>",
+            head + '<section class="pg stn">' + back + "</section></body></html>")
+
+def build_full(pg, r, paper, path):
+    from pypdf import PdfWriter
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    cover_html, back_html = cover_and_back(r, paper)
+    pg.set_content(cover_html, wait_until="load")
+    pg.pdf(path=os.path.join(tmp, "a.pdf"), prefer_css_page_size=True, print_background=True)
+    pg.set_content(paper_body_html(r, paper), wait_until="load")
+    hdr = ('<div style="font:8px Inter,Arial;color:#5c5751;width:100%%;padding:0 0.75in;display:flex;justify-content:space-between">'
+           '<span><b style="color:#000">VELOXITY GLOBAL</b> \u00b7 %s</span><span>White paper</span></div>') % E(r["short"])
+    ftr = ('<div style="font:8px Inter,Arial;color:#5c5751;width:100%;padding:0 0.75in;display:flex;justify-content:space-between">'
+           '<span>www.veloxityglobal.com</span><span class="pageNumber"></span></div>')
+    pg.pdf(path=os.path.join(tmp, "b.pdf"), format="Letter", print_background=True, display_header_footer=True,
+           header_template=hdr, footer_template=ftr, margin={"top": "0.7in", "bottom": "0.65in", "left": "0.75in", "right": "0.75in"})
+    pg.set_content(back_html, wait_until="load")
+    pg.pdf(path=os.path.join(tmp, "c.pdf"), prefer_css_page_size=True, print_background=True)
+    w = PdfWriter()
+    for f in ("a", "b", "c"):
+        w.append(os.path.join(tmp, f + ".pdf"))
+    w.add_metadata({"/Title": r["title"], "/Author": "Veloxity Global", "/Subject": paper["subtitle"]})
+    with open(path, "wb") as fh:
+        w.write(fh)
+
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site", "reports")
     os.makedirs(out, exist_ok=True)
@@ -114,7 +210,11 @@ if __name__ == "__main__":
         for i, r in enumerate(B.R):
             if only and r["slug"] not in only:
                 continue
-            pg.set_content(report_html(i, r), wait_until="load")
-            pg.pdf(path=os.path.join(out, r["slug"] + ".pdf"), prefer_css_page_size=True, print_background=True)
+            path = os.path.join(out, r["slug"] + ".pdf")
+            if r["slug"] in PAPERS:
+                build_full(pg, r, PAPERS[r["slug"]], path)
+            else:
+                pg.set_content(report_html(i, r), wait_until="load")
+                pg.pdf(path=path, prefer_css_page_size=True, print_background=True)
             print("ok", r["slug"])
         b.close()

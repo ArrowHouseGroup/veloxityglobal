@@ -173,10 +173,60 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .opt+.opt{border-top:1px solid var(--line)}
 @media(max-width:700px){.steps li{border-right:0;border-bottom:1px solid var(--line)}}
 .gated{position:relative}
+body:not(.open) .gated.long{max-height:330px}
 body:not(.open) .gated{max-height:130px;overflow:hidden;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);user-select:none}
 .gate{margin-top:8px;padding:26px;border:2px solid var(--c);background:var(--s);max-width:none}
 body.open .gate,body.open .lock-only,body:not(.open) .open-only{display:none}
 .lock-only p::before{content:"";display:inline-block;width:10px;height:12px;margin-right:8px;background:var(--ra);border-radius:2px 2px 0 0;vertical-align:-1px}
+
+.pp-sec{padding:28px 0;border-top:1px solid var(--line)}
+.pp-sec:first-child{border-top:0;padding-top:0}
+.pp-k{display:block;color:var(--ra);font-weight:600;font-size:15px;margin-bottom:6px}
+.pp-h{font-stretch:125%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.pp-h3{font-stretch:112%;font-size:19px;margin:24px 0 10px}
+.pp-list{margin:0 0 16px;padding-left:20px}
+.pp-list li{margin:0 0 8px}
+.pp-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 28px;border-top:2px solid var(--c);margin:0 0 18px}
+.pp-steps div{padding:14px 0;border-bottom:1px solid var(--line)}
+.pp-steps h3{font-size:17px;margin:0 0 6px}
+.pp-steps p{margin:0;font-size:15.5px;color:#2b2b2b}
+.pp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0 24px;border-top:2px solid var(--c);margin:4px 0 20px}
+.pp-stats div{padding:14px 0;border-bottom:1px solid var(--line)}
+.pp-stats b{display:block;font-stretch:125%;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.pp-stats span{display:block;color:var(--g);font-size:14.5px;margin-top:8px}
+.pp-call{background:var(--c);color:var(--w);padding:22px 24px;margin:8px 0 18px}
+.pp-call h3{color:var(--r);font-size:16px;margin:0 0 8px}
+.pp-call p{margin:0;max-width:none}
+.pp-quote{margin:18px 0;padding:6px 0 6px 22px;border-left:4px solid var(--r)}
+.pp-quote p{font-stretch:112%;font-size:19px;line-height:1.45;font-weight:500;margin:0 0 8px}
+.pp-quote cite{font-style:normal;color:var(--g);font-size:14.5px}
+.pp-q{background:var(--s);padding:18px 22px;margin:8px 0 18px}
+.pp-q span{display:block;font-weight:700;font-size:14px;color:var(--ra);margin-bottom:4px}
+.pp-q p{margin:0;font-weight:600;font-size:17px}
+.pp-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:0 28px;border-top:2px solid var(--c);margin:0 0 18px}
+.pp-pair div{padding:14px 0}
+.pp-pair h3{font-size:17px;margin:0 0 6px}
+.pp-pair p{margin:0;font-size:15.5px}
+.pp-scale{margin:10px 0 18px;padding:20px;border:1px solid var(--line)}
+.pp-scale figcaption{margin:0 0 14px}
+.pp-scale-in{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:end}
+.pp-svg{width:100%;height:auto;display:block}
+.pp-scale ul{list-style:none;margin:0;padding:0}
+.pp-scale li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+.pp-scale li b{font-weight:600}
+.pp-scale i{width:14px;height:14px;flex:none;display:inline-block;transform:translateY(2px)}
+.pp-scale .sw0{background:#e3dde6}.pp-scale .sw1{background:#a38fae}.pp-scale .sw2{background:#000}.pp-scale .sw3{background:#000;border-radius:50%;width:6px;height:6px;margin:0 4px}
+.pp-note{color:var(--g);font-size:14px;margin:12px 0 0}
+.pp-src{margin:0;padding-left:20px;font-size:14px;color:#3a3a3a}
+.pp-src li{margin:0 0 6px}
+@media(max-width:600px){.pp-scale-in{grid-template-columns:minmax(0,1fr)}}
+.toc{list-style:none;margin:0;padding:0;border-top:2px solid var(--c)}
+.toc a{display:block;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
+.toc a:hover{text-decoration:underline}
+@media(min-width:761px){.sticky{position:sticky;top:90px}}
+.two.paper{grid-template-columns:minmax(0,1fr) minmax(15em,320px)}
+.two.paper .pp-sec p,.two.paper .pp-list{max-width:72ch}
+@media(max-width:760px){.two.paper{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="Veloxity Global home"><i></i>VELOXITY</a><nav aria-label="Main"><a href="/all-research">Research</a><a href="/information">Services</a><a href="/work" class="on">The work</a><a class="cta" href="/contact">Work with us</a></nav></div></header><main><section class="band dark"><div class="wrap"><h1 class="x">The work</h1><p class="lede">Engagements across college athletics, pro sports, retail, NIL and sports betting. Client names are withheld; the results aren't.</p><div class="figs" style="margin-top:32px"><div><b>$1M</b><span>raised for a sports startup</span><small>Due diligence and fundraising plan</small></div><div><b>$1M</b><span>new revenue in 2 months</span><small>Live shopping channel for a collectibles business</small></div><div><b><em>+</em>220%</b><span>year-over-year growth</span><small>University team store optimization</small></div></div></div></section><section class="band"><div class="wrap"><h2 class="x" style="margin-bottom:24px">Engagements</h2><div class="svc two"><div><h2 class="x" style="font-size:clamp(22px,2.6vw,30px)">Retail and team stores</h2></div><div><ul><li>University team store optimization (+220% year over year)</li><li>In-venue retail development, project management and day-to-day operations</li><li>Omni-channel team store solutions</li><li>Live shopping channel for a collectibles business ($1M in 2 months)</li></ul></div></div><div class="svc two"><div><h2 class="x" style="font-size:clamp(22px,2.6vw,30px)">NIL</h2></div><div><ul><li>NIL strategy and oversight</li><li>New business creation: an NIL platform</li><li>NIL brand development and deal creation for D1 women student athletes</li></ul></div></div><div class="svc two"><div><h2 class="x" style="font-size:clamp(22px,2.6vw,30px)">Sports betting</h2></div><div><ul><li>State and federal regulation management and assessments</li><li>State regulation analysis</li><li>Platform migration</li><li>Business development and go-to-market strategy</li></ul></div></div><div class="svc two"><div><h2 class="x" style="font-size:clamp(22px,2.6vw,30px)">Strategy and capital</h2></div><div><ul><li>Due diligence and fundraising plan for a sports startup ($1M raised)</li><li>Annual strategy planning and business forecasting</li></ul></div></div></div></section><section class="band stone"><div class="wrap two"><div><h2 class="x">White paper research</h2><p class="lede">Commissioned and independent research.</p><h2 class="x" style="font-size:24px;margin-top:36px">Programs</h2><p><a href="/information#svc-womens"><b>Women's sports growth</b></a><br><a href="/information#svc-nil"><b>NIL strategy</b></a><br><a href="/information"><b>All services</b></a></p></div><div class="tower lt"><a href="/white-paper-2024-holiday-team-stores-look-back" data-cat="Licensing and retail"><span class="p">1</span><span class="t">2024 holiday team stores</span><span class="c">Licensing and retail</span><span class="f">Q4 2024</span></a><a href="/college-nil-a-dumpster-fire" data-cat="NIL"><span class="p">2</span><span class="t">College NIL: a dumpster fire</span><span class="c">NIL</span><span class="f">8–15%</span></a><a href="/white-paper-womens-sports-in-2025" data-cat="Women&#x27;s sports"><span class="p">3</span><span class="t">Women&#x27;s sports in 2025</span><span class="c">Women&#x27;s sports</span><span class="f">$3.5–4.2B</span></a><a href="/bills-mafia-and-fan-engagement" data-cat="Fans and culture"><span class="p">4</span><span class="t">Bills Mafia and fan engagement</span><span class="c">Fans and culture</span><span class="f">$100K+</span></a><a href="/the-future-of-luxury-licensing-in-sports" data-cat="Licensing and retail"><span class="p">5</span><span class="t">Luxury licensing</span><span class="c">Licensing and retail</span><span class="f">12%</span></a></div></div></section><section class="band red cta"><div class="wrap"><h2 class="x">Have a project in college or pro sports?</h2><p>Tell us what you're working on. We'll come back within two business days with how we'd approach it.</p><div class="row"><a class="btn" href="/contact">Work with us</a><a class="btn" href="/have-an-idea">Submit a research idea</a></div></div></section></main><footer class="band dark"><div class="wrap"><div class="cols"><div><h4>Veloxity Global</h4><p class="mut">Sports business consulting and research for college athletics, pro teams, leagues and the brands around them.</p></div><div><h4>Services</h4><ul><li><a href="/information#svc-strategy">Strategy and growth</a></li><li><a href="/information#svc-bespoke">Strategic and bespoke research</a></li><li><a href="/information#svc-fans">Fan engagement and marketing</a></li><li><a href="/information#svc-nil">NIL strategy</a></li><li><a href="/information#svc-womens">Women&#x27;s sports growth</a></li><li><a href="/information#svc-retail">Retail, licensing and ecommerce</a></li></ul></div><div><h4>Research</h4><ul><li><a href="/ice-raids-and-la-sports">LA Dodgers crisis</a></li><li><a href="/gen-z-women-and-sports">Gen Z women and sports</a></li><li><a href="/nil-entrepreneur-services-trend">Entrepreneur services and NIL</a></li><li><a href="/bills-mafia-and-fan-engagement">Bills Mafia and fan engagement</a></li><li><a href="/enterprise-ai-and-college-sports">Enterprise AI and college sports</a></li><li><a href="/the-college-gm">The college GM</a></li><li><a href="/all-research">All research</a></li></ul></div><div><h4>Contact</h4><ul><li><a href="mailto:info@veloxityglobal.com">info@veloxityglobal.com</a></li><li><a href="/contact">Work with us</a></li><li><a href="/have-an-idea">Submit an idea</a></li><li><a href="/work">The work</a></li></ul></div></div><div class="mark" aria-hidden="true"><svg viewBox="0 0 1000 132"><text x="0" y="122" textLength="1000" lengthAdjust="spacingAndGlyphs">VELOXITY<tspan>.</tspan></text></svg></div><div class="base"><span>© 2026 Veloxity Global</span><span>Sports business consulting · Research · Strategy</span></div></div></footer><script>{
 const spa=document.body.dataset.mode==='spa';
 const pages=[...document.querySelectorAll('[data-page]')];
